@@ -10,6 +10,7 @@
 //  ModelCraft
 //
 
+import ModelCraftKit
 import AppKit
 import SwiftUI
 import SwiftStreamingMarkdown

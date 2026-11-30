@@ -5,6 +5,8 @@
 //  Created by Hongshen on 13/3/26.
 //
 
+import ModelCraftKit
+
 enum ViewMode: String, CaseIterable, Identifiable {
     
     case list = "as List"

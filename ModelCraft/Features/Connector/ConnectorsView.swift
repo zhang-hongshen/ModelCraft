@@ -3,6 +3,7 @@
 //  ModelCraft
 //
 
+import ModelCraftKit
 import SwiftUI
 
 struct ConnectorsView: View {

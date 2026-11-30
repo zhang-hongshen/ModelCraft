@@ -5,6 +5,7 @@
 //  Created by Hongshen on 2/4/24.
 //
 
+import ModelCraftKit
 import SwiftUI
 import AppKit
 import QuickLookThumbnailing

@@ -3,6 +3,7 @@
 //  ModelCraft
 //
 
+import ModelCraftKit
 import ApplicationServices
 import CoreGraphics
 import EventKit

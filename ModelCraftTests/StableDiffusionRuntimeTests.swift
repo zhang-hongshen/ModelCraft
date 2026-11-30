@@ -5,6 +5,7 @@
 //  Created by Hongshen on 31/8/26.
 //
 
+@testable import ModelCraftKit
 import Foundation
 import Testing
 @testable import ModelCraft

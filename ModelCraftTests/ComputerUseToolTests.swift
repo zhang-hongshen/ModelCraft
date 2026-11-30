@@ -5,6 +5,7 @@
 //  Created by Hongshen on 13/6/26.
 //
 
+@testable import ModelCraftKit
 import ApplicationServices
 import CoreGraphics
 import Foundation

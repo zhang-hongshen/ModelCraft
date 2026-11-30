@@ -5,6 +5,7 @@
 //  Created by Hongshen on 24/3/24.
 //
 
+import ModelCraftKit
 import SwiftUI
 
 // MARK: TagGesture Area is the image

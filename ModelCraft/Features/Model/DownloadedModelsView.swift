@@ -5,6 +5,7 @@
 //  Created by Hongshen on 26/3/24.
 //
 
+import ModelCraftKit
 import SwiftUI
 import SwiftData
 

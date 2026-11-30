@@ -10,6 +10,8 @@
 //  ModelCraft
 //
 
+import ModelCraftKit
+import class ModelCraftKit.Thread
 import SwiftUI
 
 struct ToolCallGroupView: View {

@@ -5,6 +5,7 @@
 //  Created by Hongshen on 26/2/25.
 //
 
+import ModelCraftKit
 import SwiftUI
 
 @MainActor

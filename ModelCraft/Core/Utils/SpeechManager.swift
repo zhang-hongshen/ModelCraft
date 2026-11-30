@@ -6,6 +6,7 @@
 //
 
 
+import ModelCraftKit
 import AVFoundation
 import NaturalLanguage
 import SwiftUI

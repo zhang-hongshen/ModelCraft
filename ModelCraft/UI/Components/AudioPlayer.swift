@@ -5,6 +5,7 @@
 //  Created by Hongshen on 19/4/26.
 //
 
+import ModelCraftKit
 import SwiftUI
 import AVFoundation
 

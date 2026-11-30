@@ -5,6 +5,7 @@
 //  Created by Hongshen on 15/5/26.
 //
 
+import ModelCraftKit
 import SwiftUI
 import AVKit
 import MLXLMCommon

@@ -5,6 +5,8 @@
 //  Created by Hongshen on 24/10/26.
 //
 
+import ModelCraftKit
+import class ModelCraftKit.Thread
 import AppKit
 import SwiftData
 import UserNotifications

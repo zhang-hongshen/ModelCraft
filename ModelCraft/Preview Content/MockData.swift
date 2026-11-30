@@ -5,6 +5,8 @@
 //  Created by Hongshen on 18/5/26.
 //
 
+import ModelCraftKit
+import class ModelCraftKit.Thread
 import Foundation
 import SwiftData
 import SwiftUI

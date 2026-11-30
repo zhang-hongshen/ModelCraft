@@ -5,6 +5,7 @@
 //  Created by Hongshen on 9/3/26.
 //
 
+import ModelCraftKit
 import SwiftUI
 import QuickLook
 import PDFKit

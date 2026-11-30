@@ -1,3 +1,5 @@
+import ModelCraftKit
+import class ModelCraftKit.Thread
 import SwiftUI
 import SwiftData
 

@@ -5,6 +5,7 @@
 //  Created by Hongshen on 3/4/24.
 //
 
+import ModelCraftKit
 import SwiftUI
 
 struct ProjectFileView: View {

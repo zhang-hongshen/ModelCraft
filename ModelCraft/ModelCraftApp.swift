@@ -5,6 +5,8 @@
 //  Created by Hongshen on 22/3/24.
 //
 
+import ModelCraftKit
+import class ModelCraftKit.Thread
 import SwiftUI
 import SwiftData
 import AVFoundation
@@ -43,6 +45,21 @@ struct ModelCraftApp: App {
             fatalError("Could not recover interrupted tasks: \(error)")
         }
         let globalStore = GlobalStore.shared
+        ModelCraftNavigation.open = { destination in
+            switch destination {
+            case .newThread(let project): globalStore.startNewThread(in: project)
+            case .thread(let thread): globalStore.currentTab = .thread(thread)
+            case .modelStore: globalStore.currentTab = .modelStore
+            case .downloadedModels: globalStore.currentTab = .downloadedModels
+            case .connectors: globalStore.currentTab = .connectors
+            case .schedules: globalStore.currentTab = .schedules
+            }
+        }
+        ModelCraftNavigation.willDeleteThread = { thread in
+            if globalStore.currentTab == .thread(thread) {
+                globalStore.startNewThread()
+            }
+        }
         let localModelStore = LocalModelStore()
         let sttService = STTService()
         self.globalStore = globalStore

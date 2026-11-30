@@ -6,6 +6,7 @@
 //
 
 
+import ModelCraftKit
 import SwiftUI
 import MLXLMCommon
 

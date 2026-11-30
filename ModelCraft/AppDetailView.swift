@@ -5,6 +5,8 @@
 //  Created by Hongshen on 16/5/26.
 //
 
+import ModelCraftKit
+import class ModelCraftKit.Thread
 import SwiftUI
 
 struct AppDetailView: View {
