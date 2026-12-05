@@ -37,9 +37,19 @@ public final class StableDiffusionEvaluator: @unchecked Sendable {
     }
     
     
+    func evict() async { await modelFactory.evict() }
+
     public func generate(
         prompt: String,
         progress: @escaping StableDiffusionProgressHandler = { _ in }
+    ) async throws -> CGImage {
+        try await generate(prompt: prompt, seed: nil, progress: progress)
+    }
+
+    func generate(
+        prompt: String,
+        seed: UInt64?,
+        progress: @escaping StableDiffusionProgressHandler
     ) async throws -> CGImage {
         if modelFactory.requiresDownload {
             await progress(.downloading(percent: 0))
@@ -47,18 +57,26 @@ public final class StableDiffusionEvaluator: @unchecked Sendable {
             await progress(.loading)
         }
         
-        let stream = try await generate(
+        let (stream, worker) = try await startGeneration(
             prompt: prompt,
+            seed: seed,
             showProgress: false,
             progress: progress
         )
         
         var finalImage: CGImage?
         
-        for try await image in stream {
-            finalImage = image
+        do {
+            for try await image in stream {
+                finalImage = image
+            }
+        } catch {
+            await worker.value
+            throw error
         }
-        
+        await worker.value
+        try Task.checkCancellation()
+
         guard let finalImage else {
             throw NSError(domain: "StableDiffusionEvaluator", code: -1)
         }
@@ -70,76 +88,85 @@ public final class StableDiffusionEvaluator: @unchecked Sendable {
         prompt: String,
         showProgress: Bool,
         progress: @escaping StableDiffusionProgressHandler = { _ in }
-    ) async throws
-        -> AsyncThrowingStream<CGImage, Error> {
-            let container = try await modelFactory.load(progress: progress)
-            let releasesComponentsBetweenStages =
-                modelFactory.releasesComponentsBetweenStages
-            var configuredParameters = defaultParameters
-            configuredParameters.prompt = prompt
-            let parameters = configuredParameters
-            return AsyncThrowingStream { continuation in
-                let task = Task {
-                    let (progressStream, progressContinuation) =
-                        AsyncStream.makeStream(of: StableDiffusionProgress.self)
-                    let progressTask = Task {
-                        for await value in progressStream {
-                            await progress(value)
-                        }
-                    }
-                    do {
-                        try await container.perform { generator in
-                            try Task.checkCancellation()
+    ) async throws -> AsyncThrowingStream<CGImage, Error> {
+        try await startGeneration(prompt: prompt, seed: nil, showProgress: showProgress, progress: progress).0
+    }
 
-                            var latents: DenoiseIterator? = try generator.generateLatents(
-                                parameters: parameters)
-                            let totalSteps = latents?.underestimatedCount ?? parameters.steps
-                            progressContinuation.yield(
-                                .generating(completed: 0, total: totalSteps))
-                            var finalLatent: MLXArray?
-                            var index = 0
-                            while let latent = latents?.next() {
-                                try Task.checkCancellation()
-                                eval(latent)
-                                finalLatent = latent
-
-                                if showProgress && !releasesComponentsBetweenStages
-                                    && index % 10 == 0
-                                {
-                                    let preview = try generator.decode(xt: latent)
-                                    eval(preview)
-                                    continuation.yield(self.toCGImage(preview))
-                                }
-                                index += 1
-                                progressContinuation.yield(
-                                    .generating(completed: index, total: totalSteps))
-                            }
-                            latents = nil
-                            Memory.clearCache()
-                            try Task.checkCancellation()
-
-                            guard let finalLatent else {
-                                throw NSError(domain: "StableDiffusionEvaluator", code: -1)
-                            }
-                            progressContinuation.yield(.decoding)
-                            let raster = try generator.decode(xt: finalLatent)
-                            eval(raster)
-                            try Task.checkCancellation()
-                            continuation.yield(self.toCGImage(raster))
-                        }
-                        progressContinuation.finish()
-                        await progressTask.value
-                        continuation.finish()
-                    } catch {
-                        progressContinuation.finish()
-                        progressTask.cancel()
-                        continuation.finish(throwing: error)
-                    }
-                }
-                continuation.onTermination = { @Sendable _ in
-                    task.cancel()
+    private func startGeneration(
+        prompt: String,
+        seed: UInt64?,
+        showProgress: Bool,
+        progress: @escaping StableDiffusionProgressHandler
+    ) async throws -> (AsyncThrowingStream<CGImage, Error>, Task<Void, Never>) {
+        let container = try await modelFactory.load(progress: progress)
+        try Task.checkCancellation()
+        let releasesComponentsBetweenStages =
+            modelFactory.releasesComponentsBetweenStages
+        var configuredParameters = defaultParameters
+        configuredParameters.prompt = prompt
+        if let seed { configuredParameters.seed = seed }
+        let parameters = configuredParameters
+        let (stream, continuation) = AsyncThrowingStream.makeStream(of: CGImage.self)
+        let worker = Task {
+            let (progressStream, progressContinuation) =
+                AsyncStream.makeStream(of: StableDiffusionProgress.self)
+            let progressTask = Task {
+                for await value in progressStream {
+                    await progress(value)
                 }
             }
+            do {
+                try await container.perform { generator in
+                    try Task.checkCancellation()
+
+                    var latents: DenoiseIterator? = try generator.generateLatents(
+                        parameters: parameters)
+                    let totalSteps = latents?.underestimatedCount ?? parameters.steps
+                    progressContinuation.yield(
+                        .generating(completed: 0, total: totalSteps))
+                    var finalLatent: MLXArray?
+                    var index = 0
+                    while let latent = latents?.next() {
+                        try Task.checkCancellation()
+                        eval(latent)
+                        finalLatent = latent
+
+                        if showProgress && !releasesComponentsBetweenStages
+                            && index % 10 == 0
+                        {
+                            let preview = try generator.decode(xt: latent)
+                            eval(preview)
+                            continuation.yield(self.toCGImage(preview))
+                        }
+                        index += 1
+                        progressContinuation.yield(
+                            .generating(completed: index, total: totalSteps))
+                    }
+                    latents = nil
+                    Memory.clearCache()
+                    try Task.checkCancellation()
+
+                    guard let finalLatent else {
+                        throw NSError(domain: "StableDiffusionEvaluator", code: -1)
+                    }
+                    progressContinuation.yield(.decoding)
+                    let raster = try generator.decode(xt: finalLatent)
+                    eval(raster)
+                    try Task.checkCancellation()
+                    continuation.yield(self.toCGImage(raster))
+                }
+                progressContinuation.finish()
+                await progressTask.value
+                continuation.finish()
+            } catch {
+                progressContinuation.finish()
+                progressTask.cancel()
+                await progressTask.value
+                continuation.finish(throwing: error)
+            }
+        }
+        continuation.onTermination = { @Sendable _ in worker.cancel() }
+        return (stream, worker)
     }
 }
 
@@ -212,6 +239,11 @@ actor StableDiffusionModelFactory {
             await progress(.loading)
             return container
         }
+    }
+
+    func evict() {
+        state = .idle
+        Memory.clearCache()
     }
 
     private func waitForLoad(

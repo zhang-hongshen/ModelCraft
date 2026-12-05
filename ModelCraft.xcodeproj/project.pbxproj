@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7A0201010000000000000005 /* AppUpdates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0201010000000000000004 /* AppUpdates.swift */; };
+		7A0201010000000000000001 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 7A0201010000000000000003 /* Sparkle */; };
 		5ED2FF798F381CAEA965C4C2 /* NotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E31209DECEB97D3CC5B903 /* NotificationsView.swift */; };
 		7001D9B02EC10DEB00047F6B /* ThreadInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7001D9AF2EC10DEB00047F6B /* ThreadInputView.swift */; };
 		70097F7F2D6C04BB00DDDEDF /* MessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70097F7E2D6C04BB00DDDEDF /* MessageView.swift */; };
@@ -95,6 +97,8 @@
 		70FB3AE22FB6D1510029EFDB /* DefaultToolRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70FB3AE12FB6D1510029EFDB /* DefaultToolRenderer.swift */; };
 		70FB3AE42FB6EB170029EFDB /* ContentBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70FB3AE32FB6EB100029EFDB /* ContentBlock.swift */; };
 		70FB3AE62FB6EBB60029EFDB /* ToolStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70FB3AE52FB6EBB60029EFDB /* ToolStatusView.swift */; };
+		0439C5020000000000000001 /* GenerationGroupEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0439C5010000000000000001 /* GenerationGroupEditor.swift */; };
+		0439C5020000000000000002 /* GenerationGroupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0439C5010000000000000002 /* GenerationGroupView.swift */; };
 		70FB3AE82FB6FF750029EFDB /* VideoGenerationToolRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70FB3AE72FB6FF750029EFDB /* VideoGenerationToolRenderer.swift */; };
 		70FB3AEA2FB73CC90029EFDB /* RegularContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70FB3AE92FB73CC90029EFDB /* RegularContentView.swift */; };
 		70FD4B20304DA50300B70A9B /* ContextWindowUsageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70FD4B1F304DA50000B70A9B /* ContextWindowUsageView.swift */; };
@@ -146,6 +150,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		7A0201010000000000000004 /* AppUpdates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdates.swift; sourceTree = "<group>"; };
 		05E31209DECEB97D3CC5B903 /* NotificationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsView.swift; sourceTree = "<group>"; };
 		7001D9AF2EC10DEB00047F6B /* ThreadInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadInputView.swift; sourceTree = "<group>"; };
 		70097F7E2D6C04BB00DDDEDF /* MessageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageView.swift; sourceTree = "<group>"; };
@@ -232,6 +237,8 @@
 		70FB3AE12FB6D1510029EFDB /* DefaultToolRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultToolRenderer.swift; sourceTree = "<group>"; };
 		70FB3AE32FB6EB100029EFDB /* ContentBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentBlock.swift; sourceTree = "<group>"; };
 		70FB3AE52FB6EBB60029EFDB /* ToolStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolStatusView.swift; sourceTree = "<group>"; };
+		0439C5010000000000000001 /* GenerationGroupEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerationGroupEditor.swift; sourceTree = "<group>"; };
+		0439C5010000000000000002 /* GenerationGroupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerationGroupView.swift; sourceTree = "<group>"; };
 		70FB3AE72FB6FF750029EFDB /* VideoGenerationToolRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoGenerationToolRenderer.swift; sourceTree = "<group>"; };
 		70FB3AE92FB73CC90029EFDB /* RegularContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegularContentView.swift; sourceTree = "<group>"; };
 		70FD4B1F304DA50000B70A9B /* ContextWindowUsageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContextWindowUsageView.swift; sourceTree = "<group>"; };
@@ -247,6 +254,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7A0201010000000000000001 /* Sparkle in Frameworks */,
 				70CC000830CC000800000008 /* MLX in Frameworks */,
 				70CC000130CC000100000001 /* ModelCraftKit in Frameworks */,
 				70C0DE4030C4A00100C0DE40 /* SwiftParser in Frameworks */,
@@ -418,6 +426,7 @@
 				70321DD02FB8BEFA00A56C75 /* AppNavigationView.swift */,
 				70CE60692BAD2D4500A2D0B0 /* ContentView.swift */,
 				70CE60672BAD2D4500A2D0B0 /* ModelCraftApp.swift */,
+				7A0201010000000000000004 /* AppUpdates.swift */,
 				70FB3AE92FB73CC90029EFDB /* RegularContentView.swift */,
 				70CE606D2BAD2D4600A2D0B0 /* Assets.xcassets */,
 				70AC0001AC0001AC0001AC01 /* AppIcon.icon */,
@@ -541,6 +550,8 @@
 				70FB3ADF2FB6D08F0029EFDB /* MapToolRenderer.swift */,
 				70FB3AE12FB6D1510029EFDB /* DefaultToolRenderer.swift */,
 				70FB3AE52FB6EBB60029EFDB /* ToolStatusView.swift */,
+				0439C5010000000000000001 /* GenerationGroupEditor.swift */,
+				0439C5010000000000000002 /* GenerationGroupView.swift */,
 				70FB3AE72FB6FF750029EFDB /* VideoGenerationToolRenderer.swift */,
 			);
 			path = ToolCall;
@@ -596,6 +607,7 @@
 			);
 			name = ModelCraft;
 			packageProductDependencies = (
+				7A0201010000000000000003 /* Sparkle */,
 				70CC000730CC000700000007 /* MLX */,
 				70CC000230CC000200000002 /* ModelCraftKit */,
 				70C0DE2030C4A00100C0DE20 /* SwiftParser */,
@@ -683,6 +695,7 @@
 			);
 			mainGroup = 70CE605B2BAD2D4500A2D0B0;
 			packageReferences = (
+				7A0201010000000000000002 /* XCRemoteSwiftPackageReference "Sparkle" */,
 				70CC000630CC000600000006 /* XCRemoteSwiftPackageReference "mlx-swift" */,
 				70CC000330CC000300000003 /* XCLocalSwiftPackageReference "ModelCraftKit" */,
 				70C0DE1030C4A00100C0DE10 /* XCRemoteSwiftPackageReference "swift-syntax" */,
@@ -810,6 +823,8 @@
 				70CE60BE2BAD60AE00A2D0B0 /* SettingsView.swift in Sources */,
 				70C22FD12BAF2C35002754C7 /* RoundedRectangle+.swift in Sources */,
 				70321DD32FB8C04600A56C75 /* AppDetailView.swift in Sources */,
+				0439C5020000000000000001 /* GenerationGroupEditor.swift in Sources */,
+				0439C5020000000000000002 /* GenerationGroupView.swift in Sources */,
 				70FB3AE82FB6FF750029EFDB /* VideoGenerationToolRenderer.swift in Sources */,
 				7067E8242BCD1AE600FF2797 /* MessageFileView.swift in Sources */,
 				70C22FC82BAECD55002754C7 /* Layout.swift in Sources */,
@@ -834,6 +849,7 @@
 				70C22FE92BAFD5CA002754C7 /* ImageButton.swift in Sources */,
 				70CE4D312BB9500000E1DEE2 /* ProjectView.swift in Sources */,
 				70CE60682BAD2D4500A2D0B0 /* ModelCraftApp.swift in Sources */,
+				7A0201010000000000000005 /* AppUpdates.swift in Sources */,
 				70FB39E22FB6C9870029EFDB /* ImageGenerationToolRenderer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1199,6 +1215,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		7A0201010000000000000002 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.10.1;
+			};
+		};
 		70CC000630CC000600000006 /* XCRemoteSwiftPackageReference "mlx-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/ml-explore/mlx-swift";
@@ -1265,6 +1289,11 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		7A0201010000000000000003 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7A0201010000000000000002 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
 		70CC000730CC000700000007 /* MLX */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 70CC000630CC000600000006 /* XCRemoteSwiftPackageReference "mlx-swift" */;

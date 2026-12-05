@@ -91,7 +91,7 @@ final class LTXVideo {
             latentWidth,
             configuration.transformer.inChannels,
         ]
-        var latents = MLXRandom.normal(latentShape).asType(.float32)
+        var latents = MLXRandom.normal(latentShape, key: parameters.seed.map { MLXRandom.key($0) }).asType(.float32)
         latents = LTXVideoLatentPacker.pack(
             latents,
             patchSize: configuration.transformer.patchSize,
@@ -173,7 +173,7 @@ final class LTXVideo {
         latents = vae.denormalize(latents).asType(.bfloat16)
 
         if LTXVideoEvaluateParameters.decodeNoiseScale > 0 {
-            let noise = MLXRandom.normal(latents.shape).asType(latents.dtype)
+            let noise = MLXRandom.normal(latents.shape, key: parameters.seed.map { MLXRandom.key($0 &+ 1) }).asType(latents.dtype)
             let noiseScale = LTXVideoEvaluateParameters.decodeNoiseScale
             latents = (1 - noiseScale) * latents + noiseScale * noise
         }

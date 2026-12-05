@@ -49,16 +49,18 @@ public final class AgentExecutor {
         try FileManager.default.createDirectory(
             at: thread.directory, withIntermediateDirectories: true)
 
-        try await ProjectToolContext.$workingDirectory.withValue(project?.workingDirectory) {
-            try await ProjectToolContext.$threadDirectory.withValue(thread.directory) {
-                try await ProjectToolContext.$readOnlyFiles.withValue((project?.resources ?? []) + [ResourceStore.directory]) {
-                    try await runLoop(
-                        model: model,
-                        thread: thread,
-                        ticket: ticket,
-                        hasQueuedMessages: hasQueuedMessages,
-                        insertQueuedMessages: insertQueuedMessages,
-                        prepareInput: prepareInput)
+        try await ProjectToolContext.$projectID.withValue(project?.id) {
+            try await ProjectToolContext.$workingDirectory.withValue(project?.workingDirectory) {
+                try await ProjectToolContext.$threadDirectory.withValue(thread.directory) {
+                    try await ProjectToolContext.$readOnlyFiles.withValue((project?.resources ?? []) + [ResourceStore.directory]) {
+                        try await runLoop(
+                            model: model,
+                            thread: thread,
+                            ticket: ticket,
+                            hasQueuedMessages: hasQueuedMessages,
+                            insertQueuedMessages: insertQueuedMessages,
+                            prepareInput: prepareInput)
+                    }
                 }
             }
         }
@@ -99,6 +101,12 @@ public final class AgentExecutor {
                 }
                 try Task.checkCancellation()
                 assistantMessage.status = .generated
+                if pendingCalls.isEmpty, !isUnattended, thread.project == nil, thread.schedule == nil,
+                   ModelEvolution.shared.isEnabled,
+                   model.supportsEvolution
+                {
+                    assistantMessage.evolutionModelID = model.id
+                }
                 if !pendingCalls.isEmpty && assistantMessage.content.isEmpty {
                     thread.deleteMessages([assistantMessage])
                 }
@@ -135,7 +143,7 @@ public final class AgentExecutor {
                                 toolMessage.content = $0.storedValue
                             }) {
                                 try await executeToolCall(
-                                    toolCall, signature: signature, thread: thread, model: model)
+                                    toolCall, signature: signature, thread: thread, model: model, toolMessage: toolMessage)
                             }
                         }
                     }
@@ -181,7 +189,8 @@ public final class AgentExecutor {
         _ toolCall: ToolCall,
         signature: String,
         thread: Thread,
-        model: LocalModel
+        model: LocalModel,
+        toolMessage: Message
     ) async throws -> (CallToolResult, MLXLMCommon.Chat.Message) {
         let permissionMode = UserDefaults.modelCraft.string(forKey: UserDefaults.toolPermissionMode)
             .flatMap(ToolPermissionMode.init(rawValue:))
@@ -234,7 +243,8 @@ public final class AgentExecutor {
             if toolCall.function.name == ToolNames.applyPatch {
                 do {
                     try FileTool.validatePatch(
-                        toolCall.function.arguments["patch"]?.stringValue ?? "")
+                        toolCall.function.arguments["patch"]?.stringValue ?? "",
+                        protectedPaths: try ProjectToolContext.otherProjectPaths())
                 } catch {
                     return (.error(error), .tool(error.localizedDescription))
                 }
@@ -257,6 +267,7 @@ public final class AgentExecutor {
             toolCall,
             projectID: thread.project?.persistentModelID,
             threadID: thread.id,
+            toolMessageID: toolMessage.persistentModelID,
             modelID: model.id)
     }
 

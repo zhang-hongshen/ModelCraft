@@ -14,7 +14,7 @@ import MLXLMCommon
 enum SearchTool {
     
     static let allTools: [any ToolProtocol] = [
-        searchMap
+        searchMap, searchProjects
     ]
     
     static func searchMap(query: String, useCurrentLocation: Bool = false, numOfResults: Int) async throws -> [MapPlace] {
@@ -79,6 +79,19 @@ enum SearchTool {
         return SearchMapOutput(places: places)
     }
     
+    static let searchProjects = Tool<SearchProjectsInput, [ProjectFileMatches]>(
+        name: ToolNames.searchProjects,
+        description: "Search files across registered ModelCraft projects from any chat, including working folders and references. Returns matches grouped by project with absolute paths, locations and snippets. Read text matches with read_file. Cross-project access is read-only.",
+        parameters: [
+            .required("query", type: .string, description: "Filename, symbol, phrase or concept to find in project files."),
+            .optional("project_id", type: .string, description: "Project UUID from list_projects. Omit to search all registered projects."),
+            .optional("limit", type: .int, description: "Ranked matches per project, from 1 to 10. Defaults to 3.")
+        ]
+    ) { input in
+        let actor = ProjectModelActor(modelContainer: ModelContainer.shared)
+        return try await actor.searchProjects(input)
+    }
+
     static func searchProject(projectID: PersistentIdentifier) -> Tool<SearchProjectInput, SearchProjectOutput> {
             return Tool(
                 name: ToolNames.searchProject,
@@ -124,5 +137,17 @@ struct SearchProjectInput: Codable {
 }
 
 struct SearchProjectOutput: Codable {
+    let results: [ProjectSearchResult]
+}
+
+struct SearchProjectsInput: Codable {
+    let query: String
+    let project_id: String?
+    let limit: Int?
+}
+
+struct ProjectFileMatches: Codable {
+    let project_id: UUID
+    let title: String
     let results: [ProjectSearchResult]
 }

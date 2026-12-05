@@ -34,6 +34,13 @@ public final class LMService {
     /// Taken by the request that resumes it, so a concurrent request starts from a fresh cache.
     private var promptCache: PromptCache?
     private let promptCacheLock = NSLock()
+    private let inferenceLock = NSLock()
+    private var inferenceCount = 0
+
+    var hasForegroundWork: Bool { inferenceLock.withLock { inferenceCount > 0 } }
+
+    private func beginInference() { inferenceLock.withLock { inferenceCount += 1 } }
+    private func endInference() { inferenceLock.withLock { inferenceCount -= 1 } }
     
     /// Cache to store loaded model containers to avoid reloading.
     private let modelCache: NSCache<NSString, ModelContainer> = {
@@ -42,34 +49,47 @@ public final class LMService {
         return cache
     }()
     
-    /// Loads a model from the hub or retrieves it from cache.
-    /// - Parameter modelID: The model configuration to load
-    /// - Returns: A ModelContainer instance containing the loaded model
-    /// - Throws: Errors that might occur during model loading
-    private func load(hub: HubCache = .default, model: LocalModel) async throws -> ModelContainer {
-
-        // Return cached model if available to avoid reloading
-        if let container = modelCache.object(forKey: model.id as NSString) {
-            return container
+    private func load(
+        hub: HubCache = .default, model: LocalModel
+    ) async throws -> (container: ModelContainer, cacheKey: String) {
+        let snapshot = hub.cachedModelDirectory(id: model.id)
+        let adapter = snapshot.flatMap { ModelEvolution.activeAdapter(modelID: model.id, snapshot: $0) }
+        let cacheKey = cacheKey(modelID: model.id, snapshot: snapshot, adapter: adapter)
+        if let container = modelCache.object(forKey: cacheKey as NSString) {
+            return (container, cacheKey)
         }
         let container: ModelContainer
-        do {
-            // Load model from on-disk file
-            container = try await loadModelContainer(
-                from: hub.modelDirectory(id: model.id),
-                using: TransformersTokenizerLoader())
-        } catch {
-            try Task.checkCancellation()
-            // Download model from remote repo
-            container = try await loadModelContainer(
-                from: hub,
-                using: TransformersTokenizerLoader(),
-                configuration: .init(id: model.id))
+        if let adapter, let snapshot {
+            container = try await LLMModelFactory.shared.loadContainer(
+                from: snapshot, using: TransformersTokenizerLoader())
+            try await container.perform { context in
+                try LoRAContainer.from(directory: adapter).load(into: context.model)
+            }
+        } else {
+            do {
+                container = try await loadModelContainer(
+                    from: hub.modelDirectory(id: model.id), using: TransformersTokenizerLoader())
+            } catch {
+                try Task.checkCancellation()
+                container = try await loadModelContainer(
+                    from: hub, using: TransformersTokenizerLoader(), configuration: .init(id: model.id))
+            }
         }
-        
-        // Cache the loaded model for future use
-        modelCache.setObject(container, forKey: model.id as NSString)
-        return container
+
+        modelCache.setObject(container, forKey: cacheKey as NSString)
+        return (container, cacheKey)
+    }
+
+    private func cacheKey(modelID: String, snapshot: URL?, adapter: URL?) -> String {
+        [modelID, snapshot?.path ?? "", adapter?.lastPathComponent ?? ""].joined(separator: "\n")
+    }
+
+    func invalidateEvolutionCaches(modelID: String, snapshot: URL, previous: UUID?) {
+        let previousKey = [modelID, snapshot.path, previous?.uuidString ?? ""].joined(separator: "\n")
+        modelCache.removeObject(forKey: previousKey as NSString)
+        promptCacheLock.withLock {
+            if promptCache?.modelID == previousKey { promptCache = nil }
+        }
     }
 
     private func takePromptCache(modelID: String) -> PromptCache? {
@@ -110,13 +130,15 @@ public final class LMService {
             return try await deepSeekFlashEvaluator.tokenCounts(texts: texts)
         }
 
-        if let container = modelCache.object(forKey: model.id as NSString) {
+        let snapshot = try hub.modelDirectory(id: model.id)
+        let adapter = ModelEvolution.activeAdapter(modelID: model.id, snapshot: snapshot)
+        let key = cacheKey(modelID: model.id, snapshot: snapshot, adapter: adapter)
+        if let container = modelCache.object(forKey: key as NSString) {
             return await container.perform { context in
                 texts.map { context.tokenizer.encode(text: $0, addSpecialTokens: false).count }
             }
         }
-        let tokenizer = try await TransformersTokenizerLoader().load(
-            from: hub.modelDirectory(id: model.id))
+        let tokenizer = try await TransformersTokenizerLoader().load(from: snapshot)
         return texts.map { tokenizer.encode(text: $0, addSpecialTokens: false).count }
     }
 
@@ -141,18 +163,22 @@ public final class LMService {
         messages: [MLXLMCommon.Chat.Message],
         tools: [ToolSpec]
     ) async throws -> PreparedInput {
+        beginInference()
+        defer { endInference() }
+        await ModelEvolution.shared.yieldToForeground()
+        try Task.checkCancellation()
         if isDeepSeekFlash(model) {
             let (runtime, input) = try await deepSeekFlashEvaluator.prepare(
                 messages: messages, tools: tools,
                 maximumSequenceLength: min(model.contextWindow, 65_536))
             return PreparedInput(storage: .deepSeekFlash(runtime, input))
         }
-        let container = try await load(model: model)
+        let (container, cacheKey) = try await load(model: model)
         let input = try await container.prepare(input: UserInput(
             chat: messages,
             processing: .init(resize: .init(width: 1024, height: 1024)),
             tools: tools))
-        return PreparedInput(storage: .mlx(modelID: model.id, container: container, input: input))
+        return PreparedInput(storage: .mlx(modelID: cacheKey, container: container, input: input))
     }
 
     public func generate(
@@ -160,22 +186,30 @@ public final class LMService {
         maxTokens: Int? = nil,
         reusesPromptCache: Bool = true
     ) async throws -> AsyncThrowingStream<Generation, Error> {
-        switch input.storage {
-        case .deepSeekFlash(let model, let prepared):
-            return deepSeekFlashEvaluator.generate(
-                model: model, input: prepared, maximumNewTokens: maxTokens,
-                temperature: 0.7, reusesPromptCache: reusesPromptCache)
-        case .mlx(let modelID, let container, let prepared):
-            return try await generate(
-                modelID: modelID, container: container, input: prepared,
-                reusesPromptCache: reusesPromptCache)
+        beginInference()
+        do {
+            await ModelEvolution.shared.yieldToForeground()
+            try Task.checkCancellation()
+            switch input.storage {
+            case .deepSeekFlash(let model, let prepared):
+                return trackInference(deepSeekFlashEvaluator.generate(
+                    model: model, input: prepared, maximumNewTokens: maxTokens,
+                    temperature: 0.7, reusesPromptCache: reusesPromptCache))
+            case .mlx(let modelID, let container, let prepared):
+                return trackInference(try await generate(
+                    modelID: modelID, container: container, input: prepared,
+                    reusesPromptCache: reusesPromptCache))
+            }
+        } catch {
+            endInference()
+            throw error
         }
     }
 
     private func generate(
         modelID: String, container: ModelContainer, input: LMInput, reusesPromptCache: Bool
-    ) async throws -> AsyncThrowingStream<Generation, Error> {
-        let stream = try await container.perform(nonSendable: input) { context, lmInput in
+    ) async throws -> AsyncStream<Generation> {
+        try await container.perform(nonSendable: input) { context, lmInput in
             let parameters = GenerateParameters(temperature: 0.7)
             // Media and explicit masks are anchored to a pass from the first token, and vision
             // models carry per-call state, so only text-only language models resume a cache.
@@ -224,18 +258,24 @@ public final class LMService {
             }
             return stream
         }
+    }
 
-        return AsyncThrowingStream<Generation, Error> { continuation in
+    private func trackInference<S: AsyncSequence>(_ stream: S) -> AsyncThrowingStream<Generation, Error>
+    where S.Element == Generation {
+        AsyncThrowingStream { continuation in
             let task = Task {
-                for await value in stream {
-                    if Task.isCancelled { break }
-                    continuation.yield(value)
+                defer { endInference() }
+                do {
+                    for try await value in stream {
+                        try Task.checkCancellation()
+                        continuation.yield(value)
+                    }
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
                 }
-                continuation.finish()
             }
-            continuation.onTermination = { _ in
-                task.cancel()
-            }
+            continuation.onTermination = { _ in task.cancel() }
         }
     }
 
@@ -329,6 +369,7 @@ extension LMService {
     /// there is one, so model templates can pair the result with its call. Images and videos
     /// in the tool result are attached to the tool message so the model can see them.
     public func append(_ message: Message, to messages: inout [MLXLMCommon.Chat.Message]) {
+        guard !message.isStandaloneGenerationGroup else { return }
         guard message.role == .tool, let toolCall = message.toolCall else {
             messages.append(toMessage(message))
             return
@@ -388,7 +429,7 @@ extension LMService {
 }
 
 /// Loads model tokenizers with swift-transformers for MLX model containers.
-private struct TransformersTokenizerLoader: MLXLMCommon.TokenizerLoader {
+struct TransformersTokenizerLoader: MLXLMCommon.TokenizerLoader {
 
     func load(from directory: URL) async throws -> any MLXLMCommon.Tokenizer {
         TransformersTokenizer(try await AutoTokenizer.from(modelFolder: directory))

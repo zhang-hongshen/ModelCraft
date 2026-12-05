@@ -24,6 +24,7 @@ public struct ToolNames {
     // MARK: Search Tool
     public static let searchMap = "search_map"
     public static let searchProjectHistory = "search_project_history"
+    public static let searchProjects = "search_projects"
     public static let searchProject = "search_project"
     public static let searchRelevantDocuments = "search_relevant_documents"
     public static let webFetch = "web_search"
@@ -42,6 +43,7 @@ public struct ToolNames {
     public static let updateProjectMemory = "update_project_memory"
 
     // MARK: Image Tool
+    public static let generateMediaGroup = "generate_media_group"
     public static let textToImage = "text_to_image"
 
     // MARK: Video Tool
@@ -319,7 +321,7 @@ extension ToolCall {
             return ["list", "read"].contains(function.arguments["action"]?.stringValue ?? "")
         case ToolNames.updateMemory, ToolNames.updateProjectMemory:
             return function.arguments["action"]?.stringValue == "list"
-        case ToolNames.textToImage, ToolNames.textToVideo, ToolNames.textToAudio,
+        case ToolNames.generateMediaGroup, ToolNames.textToImage, ToolNames.textToVideo, ToolNames.textToAudio,
              ToolNames.createThread, ToolNames.updateThread, ToolNames.openThread,
              ToolNames.updateSettings, ToolNames.createProject, ToolNames.updateProject:
             return false
@@ -530,7 +532,7 @@ extension ToolCall {
             case .failed:
                 return String(localized: "Map search failed")
             }
-        case ToolNames.searchProject, ToolNames.searchRelevantDocuments:
+        case ToolNames.searchProjects, ToolNames.searchProject, ToolNames.searchRelevantDocuments:
             let query = arguments["query"]?.stringValue ?? ""
             switch status {
             case .running:
@@ -555,6 +557,8 @@ extension ToolCall {
         case ToolNames.appZoom:
             let app = arguments["app"]?.stringValue ?? String(localized: "the screen")
             return nativeDescription(status, running: "Zooming into \(app)", completed: "Zoomed into \(app)", failed: "Zooming into \(app) failed")
+        case ToolNames.generateMediaGroup:
+            return nativeDescription(status, running: "Generating a media group", completed: "Generated a media group", failed: "Media group failed")
         case ToolNames.textToImage:
             switch status {
             case .running:
@@ -720,8 +724,9 @@ extension ToolCall {
         case ToolNames.listDirectory: "folder"
         case ToolNames.executeCommand : "apple.terminal"
         case ToolNames.searchMap: "map"
-        case ToolNames.searchProject, ToolNames.searchRelevantDocuments: "magnifyingglass"
+        case ToolNames.searchProjects, ToolNames.searchProject, ToolNames.searchRelevantDocuments: "magnifyingglass"
         case ToolNames.webFetch: "network"
+        case ToolNames.generateMediaGroup: "photo.on.rectangle.angled"
         case ToolNames.textToImage: "photo"
         case ToolNames.textToVideo: "video"
         case ToolNames.textToAudio: "waveform"
@@ -779,7 +784,7 @@ extension ToolCall {
             return [(.runCommand, id)]
         case ToolNames.runAppleScript:
             return [(.runScript, id)]
-        case ToolNames.searchMap, ToolNames.searchProject, ToolNames.searchProjectHistory,
+        case ToolNames.searchMap, ToolNames.searchProjects, ToolNames.searchProject, ToolNames.searchProjectHistory,
              ToolNames.searchRelevantDocuments, ToolNames.searchTools:
             return [(.search, id)]
         case ToolNames.webFetch:

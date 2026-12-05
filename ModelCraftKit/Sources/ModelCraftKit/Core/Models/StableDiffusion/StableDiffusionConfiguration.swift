@@ -488,7 +488,7 @@ public struct StableDiffusionConfiguration: Sendable {
         }
     )
 
-    init(id: String, files: [StableDiffusionFileKey: String], defaultParameters: @Sendable () -> StableDiffusionEvaluateParameters, factory: @Sendable (HubCache, StableDiffusionConfiguration, LoadConfiguration) throws ->
+    init(id: String, files: [StableDiffusionFileKey: String], defaultParameters: @escaping @Sendable () -> StableDiffusionEvaluateParameters, factory: @escaping @Sendable (HubCache, StableDiffusionConfiguration, LoadConfiguration) throws ->
                 StableDiffusion) {
             self.id = id
             self.files = files

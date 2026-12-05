@@ -152,6 +152,14 @@ public struct ModelStoreModel: Decodable, ModelEntity, Sendable {
     /// Assesses this exact checkpoint; never substitutes a smaller quantization or
     /// assumes expert offloading that ModelCraft's ordinary MLX loader does not do.
     public func assess(configuration: Configuration?, weightBytes: Double?, downloadSizeInBytes: Int64?) -> Assessment {
+        if id == HaruConfiguration.repositoryID {
+            let runtime = Double(HaruConfiguration.runtimeBytes)
+            let fitsComfortably = runtime <= Double(ModelStoreHardware.current.modelMemoryBudget) * 0.8
+            let fit: ModelDeviceFit = HaruConfiguration.isCompatible ? (fitsComfortably ? .recommended : .limited) : .incompatible
+            return Assessment(fit: fit,
+                downloadSizeInBytes: downloadSizeInBytes, weightBytes: Double(HaruConfiguration.weightBytes),
+                runtimeBytes: runtime, contextTokens: HaruConfiguration.positionLimit, hasReliableWeights: true)
+        }
         let hardware = ModelStoreHardware.current
         let weights = weightBytes ?? estimatedWeightBytes
         let reliable = weightBytes != nil
@@ -210,7 +218,7 @@ public struct ModelStoreModel: Decodable, ModelEntity, Sendable {
     }
     
     public var category: ModelCategory? {
-        pipelineTag.flatMap(ModelCategory.init(rawValue:))
+        id == HaruConfiguration.repositoryID ? .omni : pipelineTag.flatMap(ModelCategory.init(rawValue:))
     }
     
     /// The Hugging Face organization behind the model family, whose avatar serves as its logo.

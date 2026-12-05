@@ -26,15 +26,18 @@ struct MessageView: View {
     
     var body: some View {
         VStack {
-            switch message.role {
-            case .user:
-                UserMessageView()
-            case .assistant:
-                AssistantMessageView()
-            case .tool:
-                AssistantMessageView()
-            default:
-                EmptyView()
+            if let group = message.generationGroup {
+                GenerationGroupCard(message: message, group: group)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                switch message.role {
+                case .user:
+                    UserMessageView()
+                case .assistant, .tool:
+                    AssistantMessageView()
+                default:
+                    EmptyView()
+                }
             }
         }
         .contentShape(Rectangle())
@@ -291,6 +294,11 @@ struct AssistantTurnView: View {
     let turn: AssistantTurn
 
     @State private var isHovering = false
+    @State private var showsCorrection = false
+    @State private var correction = ""
+    @State private var feedbackError: String?
+
+    private let evolution = ModelEvolution.shared
 
     @Environment(GlobalStore.self) private var globalStore
     @Environment(ThreadService.self) private var service
@@ -322,6 +330,34 @@ struct AssistantTurnView: View {
         }
         .contentShape(Rectangle())
         .onHover { isHovering = $0 }
+        .sheet(isPresented: $showsCorrection) {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Correct Answer").font(.headline)
+                TextEditor(text: $correction)
+                    .accessibilityLabel("Correct Answer")
+                    .frame(minWidth: 360, minHeight: 140)
+                HStack {
+                    Spacer()
+                    Button("Cancel", role: .cancel) { showsCorrection = false }
+                        .keyboardShortcut(.cancelAction)
+                    Button("Save Correction") {
+                        record(.corrected, correction: correction)
+                        showsCorrection = false
+                    }
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(correction.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                              || correction.utf8.count > 2_000)
+                }
+            }
+            .padding()
+        }
+        .alert("Save Feedback Failed", isPresented: Binding(
+            get: { feedbackError != nil }, set: { if !$0 { feedbackError = nil } }
+        )) {
+            Button("OK") { feedbackError = nil }
+        } message: {
+            Text(feedbackError ?? "")
+        }
     }
 
     @ViewBuilder
@@ -329,6 +365,7 @@ struct AssistantTurnView: View {
         HStack(alignment: .center) {
             CopyButton(style: .iconOnly) {
                 Pasteboard.setString(turn.content)
+                record(.copied)
             }
 
             Button {
@@ -337,6 +374,39 @@ struct AssistantTurnView: View {
                 Image(systemName: "arrow.trianglehead.2.clockwise.rotate.90")
             }
             .disabled(turn.userMessage == nil)
+
+            if evolution.canRate(turn) {
+                feedbackButton("Useful Answer", feedback: .useful, icon: "hand.thumbsup")
+                feedbackButton("Poor Answer", feedback: .rejected, icon: "hand.thumbsdown")
+                Button {
+                    correction = evolution.correction(for: turn) ?? ""
+                    showsCorrection = true
+                } label: {
+                    Label("Correct Answer", systemImage: "pencil")
+                        .labelStyle(.iconOnly)
+                }
+            }
+        }
+    }
+
+    private func feedbackButton(
+        _ title: LocalizedStringKey, feedback: ModelEvolution.Feedback, icon: String
+    ) -> some View {
+        let selected = evolution.feedback(for: turn) == feedback
+        return Button {
+            record(selected ? nil : feedback)
+        } label: {
+            Label(title, systemImage: selected ? "\(icon).fill" : icon)
+                .labelStyle(.iconOnly)
+        }
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private func record(_ feedback: ModelEvolution.Feedback?, correction: String? = nil) {
+        do {
+            try evolution.record(feedback, correction: correction, for: turn)
+        } catch {
+            feedbackError = error.localizedDescription
         }
     }
 

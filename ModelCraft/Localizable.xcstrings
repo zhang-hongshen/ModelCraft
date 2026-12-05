@@ -65,11 +65,31 @@
     "%lld items" : {
 
     },
+    "%lld of %lld complete" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成 %1$lld 项，共 %2$lld 项"
+          }
+        }
+      }
+    },
     "%lld%%" : {
 
     },
     ">" : {
 
+    },
+    "A batch must contain between 1 and %lld outputs." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每批须包含 1 至 %lld 个输出。"
+          }
+        }
+      }
     },
     "A weekday is not valid." : {
 
@@ -103,6 +123,16 @@
         }
       }
     },
+    "Active Version" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前版本"
+          }
+        }
+      }
+    },
     "Add" : {
 
     },
@@ -112,6 +142,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "添加文件"
+          }
+        }
+      }
+    },
+    "Add Prompt" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加提示词"
           }
         }
       }
@@ -307,6 +347,16 @@
         }
       }
     },
+    "Aspect Ratio" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宽高比"
+          }
+        }
+      }
+    },
     "Assistant" : {
       "localizations" : {
         "zh-Hans" : {
@@ -333,6 +383,16 @@
         }
       }
     },
+    "Automatic Updates" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动更新"
+          }
+        }
+      }
+    },
     "Automation" : {
       "localizations" : {
         "zh-Hans" : {
@@ -345,6 +405,16 @@
     },
     "Back" : {
 
+    },
+    "Base Model" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基础模型"
+          }
+        }
+      }
     },
     "Binary data (%@)" : {
 
@@ -413,8 +483,28 @@
         }
       }
     },
+    "Cancel Generation" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消生成"
+          }
+        }
+      }
+    },
     "Cancel Voice Input" : {
 
+    },
+    "Cancelled" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已取消"
+          }
+        }
+      }
     },
     "Category" : {
 
@@ -480,6 +570,16 @@
         }
       }
     },
+    "Check for Updates…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查更新…"
+          }
+        }
+      }
+    },
     "Checked ModelCraft" : {
 
     },
@@ -535,6 +635,16 @@
     "Choose Project" : {
 
     },
+    "Choose valid video parameters for every video request." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请为每条视频生成请求选择有效参数。"
+          }
+        }
+      }
+    },
     "Choose which actions run without asking" : {
 
     },
@@ -552,6 +662,16 @@
     },
     "Chosen weekdays" : {
 
+    },
+    "Clear Selection" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除选择"
+          }
+        }
+      }
     },
     "Click in %@ failed" : {
 
@@ -698,6 +818,16 @@
         }
       }
     },
+    "Correct Answer" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "修正回答"
+          }
+        }
+      }
+    },
     "Couldn't Install %@" : {
 
     },
@@ -706,6 +836,26 @@
     },
     "Create" : {
 
+    },
+    "Create Variant" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "创建变体"
+          }
+        }
+      }
+    },
+    "Create Variant…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "创建变体…"
+          }
+        }
+      }
     },
     "Created a chat" : {
 
@@ -897,6 +1047,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "删除对话"
+          }
+        }
+      }
+    },
+    "Delete Generation?" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除此生成条目？"
           }
         }
       }
@@ -1099,6 +1259,16 @@
     "Dragging in %@ failed" : {
 
     },
+    "Duration" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "时长"
+          }
+        }
+      }
+    },
     "Each run starts a new chat with this prompt. Nobody is present during a run, so questions go unanswered and actions that need approval are not performed." : {
 
     },
@@ -1152,6 +1322,16 @@
     },
     "Ends" : {
 
+    },
+    "Enter a prompt for every generation request." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请为每个生成请求填写提示词。"
+          }
+        }
+      }
     },
     "Enter your answer" : {
 
@@ -1293,6 +1473,56 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "应用重启中断了执行。再次操作前，请先核对已记录的工具结果和当前文件状态。收到用户继续的请求后再执行。"
+          }
+        }
+      }
+    },
+    "Export" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出"
+          }
+        }
+      }
+    },
+    "Export All…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部导出…"
+          }
+        }
+      }
+    },
+    "Export Selected…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出所选…"
+          }
+        }
+      }
+    },
+    "Exported %lld of %lld files. %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已导出 %1$lld 个文件，共 %2$lld 个。%3$@"
+          }
+        }
+      }
+    },
+    "Export…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出…"
           }
         }
       }
@@ -1457,6 +1687,16 @@
     "Finding elements in %@ failed" : {
 
     },
+    "Fit" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适合窗口"
+          }
+        }
+      }
+    },
     "Found elements in %@" : {
 
     },
@@ -1479,6 +1719,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "通用"
+          }
+        }
+      }
+    },
+    "General Capability Loss" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通用能力损失"
+          }
+        }
+      }
+    },
+    "Generate" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生成"
+          }
+        }
+      }
+    },
+    "Generate %lld" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生成 %lld 项"
+          }
+        }
+      }
+    },
+    "Generate Again" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新生成"
+          }
+        }
+      }
+    },
+    "Generated a media group" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已生成媒体组"
+          }
+        }
+      }
+    },
+    "Generating" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生成中"
+          }
+        }
+      }
+    },
+    "Generating a media group" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在生成媒体组"
           }
         }
       }
@@ -1513,6 +1823,36 @@
         }
       }
     },
+    "Generation Actions" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生成操作"
+          }
+        }
+      }
+    },
+    "Generation Group" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生成组"
+          }
+        }
+      }
+    },
+    "Generation Group Error" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生成组出错"
+          }
+        }
+      }
+    },
     "Generation Info" : {
 
     },
@@ -1541,12 +1881,32 @@
         }
       }
     },
+    "Group Name" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "组名称"
+          }
+        }
+      }
+    },
     "GUI Fallback" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "界面操作兜底"
+          }
+        }
+      }
+    },
+    "Held-Out Answers" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "留出评估回答数"
           }
         }
       }
@@ -1568,7 +1928,14 @@
       }
     },
     "Image" : {
-
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图片"
+          }
+        }
+      }
     },
     "Image created" : {
       "localizations" : {
@@ -1657,6 +2024,16 @@
     },
     "Last" : {
 
+    },
+    "Last Evaluation" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近一次评估"
+          }
+        }
+      }
     },
     "Latest Progress" : {
       "extractionState" : "stale",
@@ -1828,6 +2205,36 @@
         }
       }
     },
+    "Media group failed" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "媒体组生成失败"
+          }
+        }
+      }
+    },
+    "Media Type" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "媒体类型"
+          }
+        }
+      }
+    },
+    "Media Unavailable" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "媒体不可用"
+          }
+        }
+      }
+    },
     "Messages" : {
 
     },
@@ -1857,6 +2264,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "模型"
+          }
+        }
+      }
+    },
+    "Model Evolution" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型自主进化"
           }
         }
       }
@@ -1956,6 +2373,16 @@
         }
       }
     },
+    "New Generation Group" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新建生成组"
+          }
+        }
+      }
+    },
     "New Project" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1996,6 +2423,16 @@
     "Next run %@" : {
 
     },
+    "No compatible local models" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚无兼容的本地模型"
+          }
+        }
+      }
+    },
     "No File Selected" : {
 
     },
@@ -2004,6 +2441,16 @@
     },
     "No holidays or exceptions in the coming months" : {
 
+    },
+    "No Media" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无媒体"
+          }
+        }
+      }
     },
     "No messages" : {
 
@@ -2200,6 +2647,16 @@
     "Opening the page failed" : {
 
     },
+    "Passed" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过"
+          }
+        }
+      }
+    },
     "Paused" : {
       "localizations" : {
         "zh-Hans" : {
@@ -2233,12 +2690,32 @@
         }
       }
     },
+    "Personalization Loss" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "个性化损失"
+          }
+        }
+      }
+    },
     "Photos" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "照片"
+          }
+        }
+      }
+    },
+    "Poor Answer" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "质量不佳的回答"
           }
         }
       }
@@ -2267,6 +2744,16 @@
     },
     "Pressing %@ failed" : {
 
+    },
+    "Previous" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上一项"
+          }
+        }
+      }
     },
     "Project" : {
 
@@ -2566,6 +3053,16 @@
         }
       }
     },
+    "Rejected" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未通过"
+          }
+        }
+      }
+    },
     "Reminders" : {
       "localizations" : {
         "zh-Hans" : {
@@ -2608,6 +3105,16 @@
         }
       }
     },
+    "Remove Prompt" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除提示词"
+          }
+        }
+      }
+    },
     "Remove Skill Directory" : {
 
     },
@@ -2637,6 +3144,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重命名对话…"
+          }
+        }
+      }
+    },
+    "Rename Group" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重命名组"
           }
         }
       }
@@ -2680,6 +3197,16 @@
         }
       }
     },
+    "Resolution" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分辨率"
+          }
+        }
+      }
+    },
     "Restore Default" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2698,6 +3225,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "结果"
+          }
+        }
+      }
+    },
+    "Resume Automatic Updates" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复自动更新"
           }
         }
       }
@@ -2760,6 +3297,16 @@
         }
       }
     },
+    "Save Correction" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存修正"
+          }
+        }
+      }
+    },
     "Save Failed" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2767,6 +3314,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保存失败"
+          }
+        }
+      }
+    },
+    "Save Feedback Failed" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法保存反馈"
           }
         }
       }
@@ -2870,6 +3427,36 @@
     },
     "Searching tools for %@" : {
 
+    },
+    "Select a model for each media type in Settings." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在设置中为所需的媒体类型选择生成模型。"
+          }
+        }
+      }
+    },
+    "Select All" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全选"
+          }
+        }
+      }
+    },
+    "Select for Export" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选中以导出"
+          }
+        }
+      }
     },
     "Select Model" : {
 
@@ -3146,6 +3733,16 @@
     "the third workday" : {
 
     },
+    "The thread is busy. Try again after the current response." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前对话正在处理请求，请在回复完成后重试。"
+          }
+        }
+      }
+    },
     "Thinking" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3230,6 +3827,26 @@
     },
     "Tools" : {
 
+    },
+    "Train locally while idle" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在空闲时进行本地训练"
+          }
+        }
+      }
+    },
+    "Training and evaluating" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在训练和评估"
+          }
+        }
+      }
     },
     "Transcribing" : {
       "localizations" : {
@@ -3391,6 +4008,16 @@
         }
       }
     },
+    "Useful Answer" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有用的回答"
+          }
+        }
+      }
+    },
     "User input cancelled" : {
 
     },
@@ -3399,6 +4026,26 @@
     },
     "Using %@" : {
 
+    },
+    "Versions: %lld" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本数：%lld"
+          }
+        }
+      }
+    },
+    "Video" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "视频"
+          }
+        }
+      }
     },
     "Video created" : {
       "localizations" : {
@@ -3459,6 +4106,16 @@
     },
     "Voice Input Failed" : {
 
+    },
+    "Waiting for feedback and idle time" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在等待反馈和设备空闲"
+          }
+        }
+      }
     },
     "Waiting for user input" : {
 
@@ -3617,6 +4274,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你"
+          }
+        }
+      }
+    },
+    "Zoom In" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放大"
+          }
+        }
+      }
+    },
+    "Zoom Out" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缩小"
           }
         }
       }

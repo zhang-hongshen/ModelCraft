@@ -15,6 +15,8 @@ extension UserDefaults {
     public static let language = "language"
     public static let automaticallyScrollToBottom = "automaticallyScrollToBottom"
     public static let customSkillDirectories = "customSkillDirectories"
+    public static let modelEvolutionEnabled = "modelEvolutionEnabled"
+    public static let modelEvolutionStartedAt = "modelEvolutionStartedAt"
     public static let imageGenerationModelID = "imageGenerationModelID"
     public static let videoGenerationModelID = "videoGenerationModelID"
     public static let loadToolsWhenNeeded = "loadToolsWhenNeeded"
@@ -36,6 +38,7 @@ extension UserDefaults {
 }
 
 public enum UserDefaultSettings {
+    public static let modelEvolutionEnabled = false
     public static let appearance = Appearance.system
     public static let automaticallyScrollToBottom = false
     public static let loadToolsWhenNeeded = true

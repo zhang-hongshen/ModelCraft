@@ -32,6 +32,7 @@ struct ThreadView: View {
     @State private var composerSelectionLocation = 0
     @State private var slashCommandLocation: Int?
     @State private var projectEdition: Project?
+    @State private var showsGenerationGroupEditor = false
     @State private var requestError: String?
     @State private var inspectorTab = ThreadInspectorTab.tasks
     @State private var isDropTargeted = false
@@ -89,6 +90,11 @@ struct ThreadView: View {
             .sheet(item: $projectEdition) { project in
                 ProjectEdition(project: project)
                     .presentationDetents([.medium, .large])
+            }
+            .sheet(isPresented: $showsGenerationGroupEditor) {
+                GenerationGroupEditor { name, requests in
+                    try Message.createGenerationGroup(name: name, requests: requests, in: openThread())
+                }
             }
             .alert("Request Failed", isPresented: Binding(
                 get: { requestError != nil },
@@ -180,6 +186,15 @@ private extension ThreadView {
     @ToolbarContentBuilder
     func ToolbarItems() -> some ToolbarContent {
         ToolbarItemGroup(placement: .primaryAction) {
+            Button("New Generation Group", systemImage: "photo.on.rectangle.angled") {
+                showsGenerationGroupEditor = true
+            }
+            .labelStyle(.iconOnly)
+            .help("New Generation Group")
+            .disabled(!GenerationKind.allCases.contains(where: \.isAvailable)
+                      || threadService.isRunning || threadService.isCompacting || isRewinding
+                      || thread?.activeTicket?.isExecuting == true)
+
             Button("Inspector", systemImage: "sidebar.right") {
                 globalStore.isInspectorPresented.toggle()
             }

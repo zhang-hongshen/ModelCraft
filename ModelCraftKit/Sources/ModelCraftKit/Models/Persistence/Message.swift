@@ -27,6 +27,11 @@ public class Message {
     
     private var _toolCall: String?
     private var _toolCallResult: String?
+    var generationGroupData: Data?
+
+    var evolutionModelID: String?
+    var evolutionDisposition: String?
+    var evolutionCorrection: String?
     
     @Transient public var toolCallResult: CallToolResult? {
         get {
@@ -139,6 +144,7 @@ extension Message {
     /// Includes textual links as well as structured tool output so copied links stay valid.
     public var resourceReferences: String {
         content + files.map(\.absoluteString).joined(separator: "\n") + (_toolCallResult ?? "") + (_toolCall ?? "")
+            + (generationGroupData.flatMap { String(data: $0, encoding: .utf8) } ?? "")
     }
 
 }

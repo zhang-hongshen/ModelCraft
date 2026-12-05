@@ -96,7 +96,10 @@ final class H3Base: @unchecked Sendable {
     // MARK: - Generation
 
     @discardableResult
-    func generate(request: H3EvaluatorRequest) async throws -> H3EvaluatorResult {
+    func generate(
+        request: H3EvaluatorRequest,
+        progress: LTXVideoProgressHandler
+    ) async throws -> H3EvaluatorResult {
         if Task.isCancelled { throw CancellationError() }
 
         let width = configuration.outputWidth
@@ -119,16 +122,19 @@ final class H3Base: @unchecked Sendable {
         releaseReferenceEncodingBuffers()
         if Task.isCancelled { throw CancellationError() }
 
-        let sampled = try sample(
+        let sampled = try await sample(
             geometry: geometry,
             conditioning: conditioning,
             conditions: conditions,
             steps: request.steps,
-            seed: seed)
+            seed: seed,
+            progress: progress)
         // The latents are what the decoders below need; the Transformer is not.
         releaseTransformerStage()
         if Task.isCancelled { throw CancellationError() }
 
+        await progress(.decoding)
+        try Task.checkCancellation()
         let waveform = try decodeAudio(sampled.audio)
         if Task.isCancelled { throw CancellationError() }
 
@@ -137,6 +143,8 @@ final class H3Base: @unchecked Sendable {
         releaseVAEStage()
         if Task.isCancelled { throw CancellationError() }
 
+        await progress(.writing)
+        try Task.checkCancellation()
         return try await H3IO.save(
             frames: frames,
             waveform: waveform,
@@ -430,21 +438,23 @@ final class H3Base: @unchecked Sendable {
         conditioning: H3TextConditioningData,
         conditions: H3Conditions,
         steps: Int,
-        seed: UInt64
-    ) throws -> H3Sampler.Output {
+        seed: UInt64,
+        progress: LTXVideoProgressHandler
+    ) async throws -> H3Sampler.Output {
         let model = try omniTransformer ?? H3OmniTransformer(
             config: configuration,
             hub: hub,
             configuration: configuration)
         omniTransformer = model
-        return try H3Sampler().sample(
+        return try await H3Sampler().sample(
             model: model,
             steps: steps,
             seed: seed,
             geometry: geometry,
             conditioning: conditioning,
             conditions: conditions,
-            scheduler: scheduler)
+            scheduler: scheduler,
+            progress: progress)
     }
 
     private func decodeAudio(_ latent: MLXArray) throws -> MLXArray {

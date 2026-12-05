@@ -42,7 +42,7 @@ enum ModelCraftTool {
         ) { input in
             try await MainActor.run {
                 // A failed save discards only this tool's edits when the context goes away.
-                let context = ModelContext(ModelContainer.shared)
+                let context = SwiftData.ModelContext(ModelContainer.shared)
                 context.autosaveEnabled = false
                 let thread = try Self.thread(id: threadID.uuidString, context: context)
                 let project: Project?
@@ -395,7 +395,7 @@ enum ModelCraftTool {
     }
 
     @MainActor
-    private static func thread(id: String, context: ModelContext? = nil) throws -> Thread {
+    private static func thread(id: String, context: SwiftData.ModelContext? = nil) throws -> Thread {
         guard let uuid = UUID(uuidString: id),
               let thread = try (context ?? ModelContainer.shared.mainContext).fetch(FetchDescriptor<Thread>(
                 predicate: #Predicate<Thread> { $0.id == uuid })).first else {
@@ -486,7 +486,7 @@ enum ModelCraftTool {
 
     static let listProjects = Tool<ListProjectsInput, [ProjectOutput]>(
         name: ToolNames.listProjects,
-        description: "List the user's ModelCraft projects, newest first, with their project_id, title, working folder, number of reference files, and number of threads. This is read-only; use it to find the project_id that update_project and open_page need.",
+        description: "List the user's ModelCraft projects, newest first, with their project_id, title, working folder, reference paths, and number of threads. This is read-only; use it to find the project_id for search_projects, update_project or open_page.",
         parameters: []
     ) { _ in
         try await MainActor.run {
@@ -606,6 +606,7 @@ extension ModelCraftTool {
             projectID: project.id.uuidString,
             title: project.title,
             workingFolder: project.workingDirectory?.path,
+            referenceFiles: project.resources.map(\.path),
             referenceFileCount: project.resources.count,
             threadCount: project.threads.count)
     }
@@ -727,6 +728,7 @@ struct ProjectOutput: Codable {
     let projectID: String
     let title: String
     let workingFolder: String?
+    let referenceFiles: [String]?
     let referenceFileCount: Int
     let threadCount: Int
 
@@ -734,6 +736,7 @@ struct ProjectOutput: Codable {
         case title
         case projectID = "project_id"
         case workingFolder = "working_folder"
+        case referenceFiles = "reference_files"
         case referenceFileCount = "reference_file_count"
         case threadCount = "thread_count"
     }

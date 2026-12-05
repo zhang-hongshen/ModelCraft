@@ -17,11 +17,14 @@ import MLX
 actor LTXVideoEvaluator {
     private let modelFactory = LTXVideoModelFactory()
 
+    func evict() async { await modelFactory.cleanup() }
+
     func generate(
         prompt: String,
         ratio: LTXVideoAspectRatio,
         resolution: LTXVideoResolution,
         duration: Int,
+        seed: UInt64? = nil,
         progress: LTXVideoProgressHandler = { _ in }
     ) async throws -> MLXArray {
         try Task.checkCancellation()
@@ -30,8 +33,9 @@ actor LTXVideoEvaluator {
         do {
             let model = try await modelFactory.load()
             try Task.checkCancellation()
-            let parameters = model.configuration.makeParameters(
+            var parameters = model.configuration.makeParameters(
                 prompt, ratio, resolution, duration)
+            parameters.seed = seed
             let result = try await model.generate(parameters, progress: progress)
             return result
         } catch {

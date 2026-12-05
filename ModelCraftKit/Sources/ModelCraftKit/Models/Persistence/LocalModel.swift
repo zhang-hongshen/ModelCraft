@@ -23,17 +23,21 @@ public struct LocalModel: ModelEntity, Hashable, Sendable {
     public let size: Int64
 
     public let contextWindow: Int
+    let evolutionSnapshot: URL?
+    public var supportsEvolution: Bool { evolutionSnapshot != nil }
     
     public init(
         id: String,
         size: Int64,
         createdAt: Date = .now,
-        contextWindow: Int = LocalModel.defaultContextWindow
+        contextWindow: Int = LocalModel.defaultContextWindow,
+        evolutionSnapshot: URL? = nil
     ) {
         self.id = id
         self.size = size
         self.createdAt = createdAt
         self.contextWindow = contextWindow
+        self.evolutionSnapshot = evolutionSnapshot
     }
     
 }
@@ -43,6 +47,8 @@ public struct LocalModel: ModelEntity, Hashable, Sendable {
 public final class LocalModelStore {
 
     public private(set) var models: [LocalModel]
+
+    public private(set) var duplexModels: [LocalModel] = []
 
     private var reloadGeneration = 0
     private let fileManager: FileManager
@@ -56,7 +62,7 @@ public final class LocalModelStore {
     }
 
     public func contains(_ modelID: String) -> Bool {
-        models.contains { $0.id == modelID }
+        models.contains { $0.id == modelID } || duplexModels.contains { $0.id == modelID }
     }
 
     public func reload() async {
@@ -75,24 +81,44 @@ public final class LocalModelStore {
             }
         }
 
+        var duplex: [LocalModel] = []
         var result: [LocalModel] = []
         for (id, directory) in discovered {
             guard !ToolDefinition.modelIDs.contains(id) else { continue }
             guard let data = try? Data(contentsOf: directory.appending(path: "config.json")),
                   let config = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                   let modelType = config["model_type"] as? String else { continue }
+            if id == HaruConfiguration.repositoryID, modelType == "haru",
+               HaruConfiguration.downloadedDirectory(in: cache) != nil {
+                let created = try? directory.resourceValues(forKeys: [.creationDateKey]).creationDate
+                duplex.append(LocalModel(id: id, size: directorySize(at: directory), createdAt: created ?? .distantPast, contextWindow: HaruConfiguration.positionLimit))
+                continue
+            }
             // A shared cache also contains speech, diffusion and Python-only models.
             let supported = await LLMTypeRegistry.shared.contains(modelType)
             let visionSupported = await VLMTypeRegistry.shared.contains(modelType)
             guard supported || visionSupported || id == DeepSeekFlashConfiguration.repositoryID,
                   hasWeights(in: directory) else { continue }
             let values = try? directory.resourceValues(forKeys: [.creationDateKey, .contentModificationDateKey])
+            let size = directorySize(at: directory)
+            let hardware = ModelStoreHardware.current
+            var evolutionSnapshot: URL?
+            // The regular loader prefers a VLM when both factories register the architecture.
+            if supported, !visionSupported, hardware.supportsMLX, size > 0,
+               ModelEvolution.requiredMemory(modelSize: size) <= hardware.modelMemoryBudget,
+               fileManager.fileExists(atPath: directory.appending(path: "tokenizer.json").path),
+               let metadata = try? await LLMModelFactory.shared.loraMetadata(configurationData: data),
+               metadata.layerCount > 0, !metadata.defaultKeys.isEmpty {
+                evolutionSnapshot = directory
+            }
             result.append(LocalModel(
-                id: id, size: directorySize(at: directory),
+                id: id, size: size,
                 createdAt: values?.creationDate ?? values?.contentModificationDate ?? .distantPast,
-                contextWindow: ModelContextConfiguration.contextWindow(in: directory)))
+                contextWindow: ModelContextConfiguration.contextWindow(in: directory),
+                evolutionSnapshot: evolutionSnapshot))
         }
         guard generation == reloadGeneration, !Task.isCancelled else { return }
+        duplexModels = duplex
         models = result.sorted {
             $0.createdAt == $1.createdAt ? $0.id < $1.id : $0.createdAt > $1.createdAt
         }

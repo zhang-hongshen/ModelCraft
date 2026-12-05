@@ -33,7 +33,7 @@ struct DownloadedModelsView: View {
     var body: some View {
         List(selection: $selectedModelIds) {
             
-            ForEach(localModelStore.models) { model in
+            ForEach(localModelStore.models + localModelStore.duplexModels) { model in
                 DownloadedModelListCell(model).tag(model.id)
             }
             

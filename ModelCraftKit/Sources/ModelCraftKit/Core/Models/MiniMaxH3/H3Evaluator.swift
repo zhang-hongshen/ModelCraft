@@ -315,8 +315,13 @@ actor H3Evaluator {
 
     private let factory = H3ModelFactory()
 
+    func evict() async { await factory.evict(.fl2va) }
+
     @discardableResult
-    func generate(_ request: H3EvaluatorRequest) async throws -> H3EvaluatorResult {
+    func generate(
+        _ request: H3EvaluatorRequest,
+        progress: LTXVideoProgressHandler = { _ in }
+    ) async throws -> H3EvaluatorResult {
         try await request.validate()
         if Task.isCancelled { throw CancellationError() }
 
@@ -325,7 +330,12 @@ actor H3Evaluator {
         case .ref2va: H3Configuration.presetH3BaseRef2VA
         }
         let model = try await factory.load(configuration: configuration)
-        if Task.isCancelled { throw CancellationError() }
-        return try await model.generate(request: request)
+        do {
+            try Task.checkCancellation()
+            return try await model.generate(request: request, progress: progress)
+        } catch {
+            await factory.evict(configuration.task)
+            throw error
+        }
     }
 }

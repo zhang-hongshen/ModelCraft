@@ -50,6 +50,11 @@ public enum ModelService {
                 supportedModels.append(model)
             }
         }
+        if category == .omni, page == 0,
+           keyword.isEmpty || HaruConfiguration.repositoryID.localizedCaseInsensitiveContains(keyword),
+           let haru: ModelStoreModel = try? await fetchStoreJSON(baseURL + "/models/" + HaruConfiguration.repositoryID) {
+            supportedModels.insert(haru, at: 0)
+        }
         // Every result is assessed, including models currently hidden by the local
         // rating filter. Four sequential metadata workers bound network concurrency.
         let models = try await withThrowingTaskGroup(of: (Int, ModelStoreModel?).self) { group in
@@ -226,7 +231,7 @@ public enum ModelService {
             let task = Task {
                 do {
                     
-                    _ = try await hub.downloadSnapshot(id: repo) { progress in
+                    _ = try await hub.downloadSnapshot(id: repo, matching: repo == HaruConfiguration.repositoryID ? HaruConfiguration.files : []) { progress in
                         print("\(modelID) \(progress.fractionCompleted)")
                         continuation.yield(progress)
                     }

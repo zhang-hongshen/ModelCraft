@@ -45,8 +45,8 @@ enum FileTool {
         }
     }
 
-    static func applyPatch(_ patch: String) throws -> [String] {
-        let (staged, changedPaths) = try stagePatch(patch)
+    static func applyPatch(_ patch: String, protectedPaths: [URL]) throws -> [String] {
+        let (staged, changedPaths) = try stagePatch(patch, protectedPaths: protectedPaths)
 
         // Validate every operation first, then mutate the filesystem.
         for (url, content) in staged {
@@ -69,12 +69,12 @@ enum FileTool {
 
     /// Runs every check `applyPatch` performs without changing any file, so a patch that
     /// cannot apply fails before the user is asked to approve it.
-    static func validatePatch(_ patch: String) throws {
-        _ = try stagePatch(patch)
+    static func validatePatch(_ patch: String, protectedPaths: [URL]) throws {
+        _ = try stagePatch(patch, protectedPaths: protectedPaths)
     }
 
     private static func stagePatch(
-        _ patch: String
+        _ patch: String, protectedPaths: [URL]
     ) throws -> (staged: [URL: String?], changedPaths: [String]) {
         try Task.checkCancellation()
 
@@ -88,7 +88,7 @@ enum FileTool {
             switch operation {
             case .add(let path, let content):
                 let url = fileURL(for: path)
-                try ensureWritable(url)
+                try ensureWritable(url, protectedPaths: protectedPaths)
 
                 guard staged[url] == nil, !FileManager.default.fileExists(atPath: url.path) else {
                     throw FileToolError.fileAlreadyExists(path)
@@ -99,7 +99,7 @@ enum FileTool {
 
             case .update(let path, let chunks):
                 let url = fileURL(for: path)
-                try ensureWritable(url)
+                try ensureWritable(url, protectedPaths: protectedPaths)
 
                 let current: String
                 if let stagedValue = staged[url] {
@@ -121,7 +121,7 @@ enum FileTool {
 
             case .delete(let path):
                 let url = fileURL(for: path)
-                try ensureWritable(url)
+                try ensureWritable(url, protectedPaths: protectedPaths)
 
                 if let stagedValue = staged[url] {
                     guard stagedValue != nil else {
@@ -150,9 +150,29 @@ enum FileTool {
         ).standardizedFileURL
     }
 
-    private static func ensureWritable(_ url: URL) throws {
+    private static func ensureWritable(_ url: URL, protectedPaths: [URL]) throws {
         let candidate = url.resolvingSymlinksInPath()
         let workingDirectory = ProjectToolContext.workingDirectory?.resolvingSymlinksInPath()
+
+        // Walk existing ancestors as well, including for a new file below a symlink.
+        var ancestor = url
+        while !FileManager.default.fileExists(atPath: ancestor.path), ancestor.path != "/" {
+            ancestor.deleteLastPathComponent()
+        }
+        let resolved = ancestor.resolvingSymlinksInPath()
+        for root in protectedPaths {
+            var relationship = FileManager.URLRelationship.other
+            if resolved.pathComponents.starts(with: root.pathComponents)
+                || candidate.pathComponents.starts(with: root.pathComponents)
+                || root.pathComponents.starts(with: candidate.pathComponents) {
+                throw FileToolError.otherProject
+            }
+            if FileManager.default.fileExists(atPath: root.path),
+               (try? FileManager.default.getRelationship(&relationship, ofDirectoryAt: root, toItemAt: resolved)) != nil,
+               relationship != .other {
+                throw FileToolError.otherProject
+            }
+        }
 
         if let workingDirectory {
             guard candidate.pathComponents.starts(with: workingDirectory.pathComponents) else {
@@ -226,7 +246,7 @@ enum FileTool {
             .required("patch", type: .string, description: "The complete apply_patch document.")
         ]
     ) { input in
-        let paths = try FileTool.applyPatch(input.patch)
+        let paths = try await FileTool.applyPatch(input.patch, protectedPaths: ProjectToolContext.otherProjectPaths())
         return ApplyPatchOutput(success: true, paths: paths)
     }
 
@@ -479,6 +499,7 @@ private enum PatchApplier {
 
 enum FileToolError: LocalizedError {
     case outsideWorkingDirectory
+    case otherProject
     case readOnlyReference
     case invalidLineRange
     case lineOutOfRange
@@ -492,6 +513,8 @@ enum FileToolError: LocalizedError {
         switch self {
         case .outsideWorkingDirectory:
             "Files outside the project's working folder cannot be changed."
+        case .otherProject:
+            "Files belonging to another project are read-only."
         case .readOnlyReference:
             "Project reference files are read-only."
         case .invalidLineRange:

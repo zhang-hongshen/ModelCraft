@@ -122,13 +122,16 @@ private struct VideoGeneratingView: View {
     }
 }
 
-private struct GeneratedVideoView: View {
+struct GeneratedVideoView: View {
     let url: URL
+    @State private var player: AVPlayer?
 
     var body: some View {
-        VideoPlayer(player: AVPlayer(url: url))
+        VideoPlayer(player: player)
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             .fileContextMenu(url)
+            .task(id: url) { player = AVPlayer(url: url) }
+            .onDisappear { player?.pause() }
     }
 }
 

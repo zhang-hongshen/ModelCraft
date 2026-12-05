@@ -98,6 +98,7 @@ typealias LTXVideoProgressHandler = @Sendable (LTXVideoProgress) async -> Void
 
 struct LTXVideoEvaluateParameters: Sendable {
     var prompt: String
+    var seed: UInt64?
     var ratio: LTXVideoAspectRatio
     var resolution: LTXVideoResolution
     var duration: Int
@@ -236,7 +237,7 @@ public struct LTXVideoConfiguration: Sendable {
         }
     )
 
-    init(id: String, files: [LTXVideoFileKey: String], transformer: LTXVideoTransformerConfiguration, vae: LTXVideoVAEConfiguration, makeParameters: @Sendable (String, LTXVideoAspectRatio, LTXVideoResolution, Int) -> LTXVideoEvaluateParameters) {
+    init(id: String, files: [LTXVideoFileKey: String], transformer: LTXVideoTransformerConfiguration, vae: LTXVideoVAEConfiguration, makeParameters: @escaping @Sendable (String, LTXVideoAspectRatio, LTXVideoResolution, Int) -> LTXVideoEvaluateParameters) {
             self.id = id
             self.files = files
             self.transformer = transformer

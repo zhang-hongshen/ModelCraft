@@ -29,7 +29,8 @@ enum LTXVideoIOError: Error, LocalizedError {
 }
 
 enum LTXVideoIO {
-    static func saveVideo(frames: MLXArray, fps: Int = 24, outputPath: URL) async throws {
+    @discardableResult
+    static func saveVideo(frames: MLXArray, fps: Int = 24, outputPath: URL) async throws -> Double {
         try Task.checkCancellation()
         let fileManager = FileManager.default
         try fileManager.createDirectory(
@@ -164,5 +165,6 @@ enum LTXVideoIO {
             throw LTXVideoIOError.videoWriterFailed(finishError.localizedDescription)
         }
         completed = true
+        return Double(frameCount) / Double(fps)
     }
 }

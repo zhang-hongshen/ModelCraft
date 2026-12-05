@@ -16,6 +16,7 @@ enum ToolExecutor {
         _ toolCall: ToolCall,
         projectID: PersistentIdentifier?,
         threadID: UUID,
+        toolMessageID: PersistentIdentifier,
         modelID: String
     ) async throws -> (CallToolResult, MLXLMCommon.Chat.Message) {
         try Task.checkCancellation()
@@ -49,6 +50,8 @@ enum ToolExecutor {
                 reply(try await toolCall.execute(with: FileTool.listDirectory).toolResult)
             case ToolNames.searchMap:
                 reply(try await toolCall.execute(with: SearchTool.searchMap).toolResult)
+            case ToolNames.searchProjects:
+                reply(try await toolCall.execute(with: SearchTool.searchProjects).toolResult)
             case ToolNames.searchProject:
                 guard let projectID else {
                     throw ToolExecutorError.projectUnavailable
@@ -66,6 +69,10 @@ enum ToolExecutor {
                     url: url
                 )))
                 message.content = result.toolResult
+            case ToolNames.generateMediaGroup:
+                let result = try await toolCall.execute(with: GenerationGroupTool.tool(for: toolMessageID))
+                reply(result.toolResult)
+                toolCallResult.isError = result.items.allSatisfy { $0.status == GenerationItem.Status.failed.rawValue }
             case ToolNames.textToImage:
                 let result = try await toolCall.execute(with: ImageTool.textToImage)
                 toolCallResult.content.append(

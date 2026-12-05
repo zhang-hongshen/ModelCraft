@@ -145,8 +145,9 @@ final class H3Sampler {
         geometry: H3LatentGeometry,
         conditioning: H3TextConditioningData,
         conditions: H3Conditions,
-        scheduler: H3Scheduler
-    ) throws -> Output {
+        scheduler: H3Scheduler,
+        progress: LTXVideoProgressHandler
+    ) async throws -> Output {
         MLXRandom.seed(seed)
         var currentVideo = MLXRandom.normal(geometry.videoLatentShape())
         var currentAudio = MLXRandom.normal(geometry.audioLatentShape())
@@ -170,6 +171,7 @@ final class H3Sampler {
         let videoSampler = H3Sampler()
         let audioSampler = H3Sampler()
 
+        await progress(.generating(completed: 0, total: steps))
         for index in 0 ..< steps {
             if Task.isCancelled { throw CancellationError() }
             let sigma = Float(sigmas[index])
@@ -203,6 +205,7 @@ final class H3Sampler {
                 sigmaNext: sigmaNext,
                 prevSigma: previousSigma)
             eval(currentVideo, currentAudio)
+            await progress(.generating(completed: index + 1, total: steps))
         }
 
         return Output(video: currentVideo, audio: currentAudio)

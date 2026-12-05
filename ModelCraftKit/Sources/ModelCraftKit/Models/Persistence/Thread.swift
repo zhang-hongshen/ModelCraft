@@ -89,13 +89,16 @@ extension Thread {
         let context = ModelContainer.shared.mainContext
         let directory = self.directory
         ModelCraftNavigation.willDeleteThread?(self)
+        messages.forEach { $0.cancelGenerationJobs() }
         context.delete(self)
         try context.save()
         try? FileManager.default.removeItem(at: directory)
     }
 
     /// Removes the thread's folder; called wherever a thread is deleted.
+    @MainActor
     public func deleteDirectory() {
+        messages.forEach { $0.cancelGenerationJobs() }
         try? FileManager.default.removeItem(at: directory)
     }
 
@@ -137,6 +140,7 @@ extension Thread {
     /// what the deleted one followed, so the chain stays unbroken.
     @MainActor
     public func deleteMessages(_ messages: [Message]) {
+        messages.forEach { $0.cancelGenerationJobs() }
         let deletedIDs = Set(messages.map(\.id))
         for ticket in messages.flatMap(\.tickets) {
             let history = ticket.history
@@ -265,7 +269,7 @@ enum ThreadContentBuilder {
                 continue
             }
 
-            if toolCall.function.name == ToolNames.textToImage {
+            if [ToolNames.textToImage, ToolNames.generateMediaGroup].contains(toolCall.function.name) {
                 flushToolCalls()
                 items.append(.message(message))
             } else {
@@ -346,6 +350,11 @@ public enum ConversationContentBuilder {
         }
 
         for message in messages {
+            if message.isStandaloneGenerationGroup {
+                flushAssistantTurn()
+                items.append(.message(message))
+                continue
+            }
             switch message.role {
             case .assistant, .tool:
                 pendingAssistantMessages.append(message)

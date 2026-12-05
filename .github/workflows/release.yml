@@ -9,6 +9,8 @@ permissions:
   contents: write
 
 env:
+  RELEASE_REPOSITORY: ${{ vars.RELEASE_REPOSITORY || github.repository }}
+  SOURCE_REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
   APP_NAME: ModelCraft
   SCHEME: ModelCraft
   PROJECT: ModelCraft.xcodeproj
@@ -63,6 +65,9 @@ jobs:
   build:
     name: Build
     needs: prepare
+    outputs:
+      feed_url: ${{ steps.updates.outputs.feed_url }}
+      download_base: ${{ steps.updates.outputs.download_base }}
     # Preview image with macOS 27 and Xcode 27 as the default Xcode.
     runs-on: xcode-27
     env:
@@ -76,6 +81,52 @@ jobs:
 
       - name: Install Metal toolchain
         run: xcodebuild -downloadComponent MetalToolchain
+
+      # Create a key for this app with Sparkle's generate_keys, then export it with -x.
+      # Keep the public key in the repository variable and the exported key in the Actions secret.
+      - name: Configure software updates
+        id: updates
+        env:
+          PUBLIC_KEY: ${{ vars.SPARKLE_PUBLIC_KEY }}
+          HAS_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY != '' }}
+          HAS_RELEASE_TOKEN: ${{ secrets.RELEASE_REPOSITORY_TOKEN != '' }}
+          CUSTOM_FEED_URL: ${{ vars.SPARKLE_FEED_URL }}
+        run: |
+          if [[ ! "$RELEASE_REPOSITORY" =~ ^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$ ]]; then
+            echo "::error::RELEASE_REPOSITORY must be a GitHub owner/repository"
+            exit 1
+          fi
+          if [[ "$RELEASE_REPOSITORY" != "$GITHUB_REPOSITORY" && "$HAS_RELEASE_TOKEN" != true ]]; then
+            echo "::error::Set RELEASE_REPOSITORY_TOKEN to publish to the separate release repository"
+            exit 1
+          fi
+          if [[ -z "$PUBLIC_KEY" && "$HAS_PRIVATE_KEY" != true ]]; then
+            exit 0
+          fi
+          if [[ ! "$PUBLIC_KEY" =~ ^[A-Za-z0-9+/]{43}=$ || "$HAS_PRIVATE_KEY" != true ]]; then
+            echo "::error::Configure the matching SPARKLE_PUBLIC_KEY variable and SPARKLE_PRIVATE_KEY secret"
+            exit 1
+          fi
+          if [[ "$SOURCE_REPOSITORY_PRIVATE" == true && "$RELEASE_REPOSITORY" == "$GITHUB_REPOSITORY" ]]; then
+            echo "::error::Set RELEASE_REPOSITORY to a separate public repository for automatic updates"
+            exit 1
+          fi
+          RELEASES_URL="https://github.com/$RELEASE_REPOSITORY/releases"
+          FEED_URL="${CUSTOM_FEED_URL:-$RELEASES_URL/latest/download/appcast.xml}"
+          DOWNLOAD_BASE="$RELEASES_URL/download"
+          if [[ ! "$FEED_URL" =~ ^https://[^/@[:space:]]+(/[^[:space:]]*)?$ || "$FEED_URL" == *[?#]* ]]; then
+            echo "::error::SPARKLE_FEED_URL must be an HTTPS URL"
+            exit 1
+          fi
+          {
+            echo "SPARKLE_FEED_URL=$FEED_URL"
+            echo "SPARKLE_PUBLIC_KEY=$PUBLIC_KEY"
+            echo "SPARKLE_DOWNLOAD_BASE=${DOWNLOAD_BASE%/}"
+          } >> "$GITHUB_ENV"
+          {
+            echo "feed_url=$FEED_URL"
+            echo "download_base=${DOWNLOAD_BASE%/}"
+          } >> "$GITHUB_OUTPUT"
 
       # xcbeautify turns compiler errors into annotations on the run summary; the full log is uploaded on failure.
       - name: Archive
@@ -91,6 +142,8 @@ jobs:
             -skipPackagePluginValidation \
             MARKETING_VERSION="$VERSION" \
             CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            SPARKLE_FEED_URL="${SPARKLE_FEED_URL:-}" \
+            SPARKLE_PUBLIC_KEY="${SPARKLE_PUBLIC_KEY:-}" \
             CODE_SIGN_IDENTITY=- \
             CODE_SIGN_STYLE=Manual \
             DEVELOPMENT_TEAM= \
@@ -132,11 +185,19 @@ jobs:
     runs-on: macos-latest
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
+      SPARKLE_PUBLIC_KEY: ${{ vars.SPARKLE_PUBLIC_KEY }}
+      SPARKLE_FEED_URL: ${{ needs.build.outputs.feed_url }}
+      SPARKLE_DOWNLOAD_BASE: ${{ needs.build.outputs.download_base }}
     steps:
       - name: Download app
         uses: actions/download-artifact@v8
         with:
           name: app
+
+      - name: Download release notes
+        uses: actions/download-artifact@v8
+        with:
+          name: notes
 
       - name: Create DMG
         run: |
@@ -145,11 +206,51 @@ jobs:
           ln -s /Applications dmg/Applications
           hdiutil create -volname "$APP_NAME" -srcfolder dmg -ov -format UDZO "${APP_NAME}_${VERSION}.dmg"
 
+      - name: Generate signed update feed
+        if: env.SPARKLE_FEED_URL != '' && !contains(env.VERSION, '-')
+        env:
+          PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          APP_PATH="dmg/$APP_NAME.app"
+          DMG_PATH="${APP_NAME}_${VERSION}.dmg"
+          PLIST="$APP_PATH/Contents/Info.plist"
+          test "$(plutil -extract CFBundleShortVersionString raw -o - "$PLIST")" = "$VERSION"
+          test "$(plutil -extract CFBundleVersion raw -o - "$PLIST")" = "$GITHUB_RUN_NUMBER"
+          test "$(plutil -extract SUPublicEDKey raw -o - "$PLIST")" = "$SPARKLE_PUBLIC_KEY"
+          test "$(plutil -extract SUFeedURL raw -o - "$PLIST")" = "$SPARKLE_FEED_URL"
+          test -d "$APP_PATH/Contents/Frameworks/Sparkle.framework"
+
+          TOOLS="$RUNNER_TEMP/sparkle"
+          mkdir -p "$TOOLS"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$TOOLS/Sparkle.tar.xz" \
+            "https://github.com/sparkle-project/Sparkle/releases/download/2.10.1/Sparkle-2.10.1.tar.xz"
+          echo "1a856d2a9edb8e628de88121d7be04cf0e2167f8641650b78fca00b14244cf27  $TOOLS/Sparkle.tar.xz" | shasum -a 256 -c
+          tar -xJf "$TOOLS/Sparkle.tar.xz" -C "$TOOLS"
+
+          UPDATE_DIR="$RUNNER_TEMP/updates"
+          mkdir -p "$UPDATE_DIR"
+          DMG_NAME="$(basename "$DMG_PATH")"
+          ln "$DMG_PATH" "$UPDATE_DIR/$DMG_NAME" || cp "$DMG_PATH" "$UPDATE_DIR/$DMG_NAME"
+          cp notes.md "$UPDATE_DIR/${DMG_NAME%.dmg}.md"
+          APPCAST="$UPDATE_DIR/appcast.xml"
+          DOWNLOAD_PREFIX="$SPARKLE_DOWNLOAD_BASE/$GITHUB_REF_NAME/"
+          printf '%s\n' "$PRIVATE_KEY" | "$TOOLS/bin/generate_appcast" --ed-key-file - \
+            --download-url-prefix "$DOWNLOAD_PREFIX" \
+            --embed-release-notes --maximum-deltas 0 -o "$APPCAST" "$UPDATE_DIR"
+
+          # Reject an empty feed or an archive that did not match the app's public key.
+          xmllint --xpath 'boolean(/rss/channel/item/enclosure[@*[local-name() = "edSignature"]])' "$APPCAST" | grep -qx true
+          printf '%s\n' "$PRIVATE_KEY" | "$TOOLS/bin/sign_update" --ed-key-file - --verify "$APPCAST"
+          cp "$APPCAST" appcast.xml
+
       - name: Upload DMG
         uses: actions/upload-artifact@v7
         with:
           name: dmg
-          path: ${{ env.APP_NAME }}_${{ needs.prepare.outputs.version }}.dmg
+          path: |
+            ${{ env.APP_NAME }}_${{ needs.prepare.outputs.version }}.dmg
+            appcast.xml
 
   release:
     name: Publish release
@@ -157,7 +258,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
+      RELEASE_REPOSITORY_TOKEN: ${{ secrets.RELEASE_REPOSITORY_TOKEN }}
       TAG: ${{ needs.prepare.outputs.tag }}
       VERSION: ${{ needs.prepare.outputs.version }}
     steps:
@@ -172,4 +273,23 @@ jobs:
           name: dmg
 
       - name: Create GitHub Release
-        run: gh release create "$TAG" "${APP_NAME}_${VERSION}.dmg" --title "$VERSION" --notes-file notes.md
+        run: |
+          assets=("${APP_NAME}_${VERSION}.dmg")
+          flags=()
+          [[ ! -f appcast.xml ]] || assets+=(appcast.xml)
+          [[ "$VERSION" != *-* ]] || flags+=(--prerelease)
+          if [[ "$RELEASE_REPOSITORY" == "$GITHUB_REPOSITORY" ]]; then
+            flags+=(--verify-tag)
+          else
+            if [[ -z "$RELEASE_REPOSITORY_TOKEN" ]]; then
+              echo "::error::Set RELEASE_REPOSITORY_TOKEN to publish to the separate release repository"
+              exit 1
+            fi
+            export GH_TOKEN="$RELEASE_REPOSITORY_TOKEN"
+            if [[ "$(gh repo view "$RELEASE_REPOSITORY" --json visibility --jq .visibility)" != PUBLIC ]]; then
+              echo "::error::The release repository must be public and accessible to the release token"
+              exit 1
+            fi
+            # GitHub creates the tag from the release repository's default branch.
+          fi
+          gh release create --repo "$RELEASE_REPOSITORY" "$TAG" "${assets[@]}" "${flags[@]}" --title "$VERSION" --notes-file notes.md

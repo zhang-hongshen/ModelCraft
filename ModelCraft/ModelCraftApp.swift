@@ -15,6 +15,7 @@ import MLX
 
 @main
 struct ModelCraftApp: App {
+    private let appUpdates = AppUpdates()
     
     @State private var modelTaskTimer: Timer? = nil
     
@@ -40,6 +41,7 @@ struct ModelCraftApp: App {
             print("Resource cleanup failed: \(error)")
         }
         do {
+            try Message.recoverInterruptedGenerationGroups()
             try Ticket.recoverInterrupted()
         } catch {
             fatalError("Could not recover interrupted tasks: \(error)")
@@ -87,7 +89,12 @@ struct ModelCraftApp: App {
                         await localModelStore.reload()
                         modelTaskTimer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { timer in
                             guard timer.isValid else { return }
-                            try? self.handleModelTask()
+                            Task { @MainActor in
+                                try? self.handleModelTask()
+                                ModelEvolution.shared.check(
+                                    models: localModelStore.models,
+                                    modelTasksRunning: !globalStore.runningTasks.isEmpty)
+                            }
                         }
                         SkillManager.shared.loadSkills()
                         scheduler.start()
@@ -122,6 +129,9 @@ struct ModelCraftApp: App {
         .environment(sttService)
         .windowResizability(.contentSize)
         .commands {
+            CommandGroup(after: .appInfo) {
+                AppUpdateMenu(updates: appUpdates)
+            }
             SidebarCommands()
             ToolbarCommands()
             InspectorCommands()
@@ -196,6 +206,8 @@ extension ModelCraftApp {
                 globalStore.runningTasks.removeValue(forKey: task.modelID)
             }
             do {
+                await ModelEvolution.shared.yieldToForeground()
+                try Task.checkCancellation()
                 for try await progress in ModelService.downloadModel(modelID: task.modelID) {
                     task.completedUnitCount = progress.completedUnitCount
                     task.totalUnitCount = progress.totalUnitCount
@@ -225,6 +237,8 @@ extension ModelCraftApp {
                 globalStore.runningTasks.removeValue(forKey: task.modelID)
             }
             do {
+                await ModelEvolution.shared.yieldToForeground()
+                try Task.checkCancellation()
                 try ModelService.deleteModel(modelID: task.modelID)
                 task.status = .completed
                 ModelContainer.shared.mainContext.delete(task)

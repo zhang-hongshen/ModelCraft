@@ -10,7 +10,7 @@ import class ModelCraftKit.Thread
 import Foundation
 import SwiftData
 import SwiftUI
-import MLXLMCommon
+import struct MLXLMCommon.ToolCall
 
 enum PreviewResources: String, CaseIterable, Identifiable {
     

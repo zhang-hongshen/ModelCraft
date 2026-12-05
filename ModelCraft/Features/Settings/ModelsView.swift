@@ -22,6 +22,8 @@ struct ModelsView: View {
 
     var body: some View {
         Form {
+            ModelEvolutionSettings()
+
             Section("Image Generation Model") {
                 modelRow(
                     id: imageModelID,
@@ -218,6 +220,124 @@ struct ModelsView: View {
             }
             deletingModelID = nil
             modelToDelete = nil
+        }
+    }
+}
+
+
+private struct ModelEvolutionSettings: View {
+    @Environment(LocalModelStore.self) private var store
+
+    private let evolution = ModelEvolution.shared
+    @State private var errorMessage: String?
+
+    var body: some View {
+        Section("Model Evolution") {
+            Toggle("Train locally while idle", isOn: Binding(
+                get: { evolution.isEnabled }, set: { evolution.setEnabled($0) }))
+
+            if managedModels.isEmpty {
+                Text("No compatible local models")
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(managedModels, id: \.id) { model in
+                    DisclosureGroup {
+                        versionControls(for: model.id)
+                    } label: {
+                        if evolution.trainingModelID == model.id {
+                            Label(model.id, systemImage: "gearshape.2")
+                        } else {
+                            Text(model.id)
+                        }
+                    }
+                }
+            }
+
+            if let error = evolution.errorMessage {
+                Text(error).foregroundStyle(.secondary)
+            }
+        }
+        .onChange(of: store.models, initial: true) {
+            evolution.refresh(models: store.models)
+        }
+        .alert("Model Evolution", isPresented: Binding(
+            get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } }
+        )) {
+            Button("OK") { errorMessage = nil }
+        } message: {
+            Text(errorMessage ?? "")
+        }
+    }
+
+    private var managedModels: [LocalModel] {
+        store.models.filter { model in
+            model.supportsEvolution || evolution.histories[model.id]?.versions.isEmpty == false
+        }
+    }
+
+    @ViewBuilder
+    private func versionControls(for modelID: String) -> some View {
+        let history = evolution.histories[modelID]
+        let versions = history?.versions ?? []
+
+        if !versions.isEmpty {
+            Picker("Active Version", selection: Binding<UUID?>(
+                get: { evolution.histories[modelID]?.activeID },
+                set: { id in perform { try evolution.useVersion(id, for: modelID) } }
+            )) {
+                Text("Base Model").tag(nil as UUID?)
+                ForEach(versions) { version in
+                    Text(version.createdAt, format: .dateTime.year().month().day().hour().minute().second())
+                        .tag(Optional(version.id))
+                }
+            }
+        }
+
+        if history?.isPinned == true {
+            Button("Resume Automatic Updates") {
+                perform { try evolution.resumeUpdates(for: modelID) }
+            }
+        }
+
+        if evolution.trainingModelID == modelID {
+            ProgressView("Training and evaluating")
+        } else if let evaluation = history?.lastEvaluation {
+            LabeledContent("Last Evaluation") {
+                if evaluation.passed {
+                    Text("Passed")
+                } else {
+                    Text("Rejected")
+                }
+            }
+            evaluationMetrics(evaluation)
+        } else {
+            LabeledContent("Status") {
+                if evolution.isEnabled {
+                    Text("Waiting for feedback and idle time")
+                } else {
+                    Text("Paused")
+                }
+            }
+        }
+    }
+
+    private func evaluationMetrics(_ evaluation: ModelEvolution.Evaluation) -> some View {
+        let before = evaluation.previousLoss.formatted(.number.precision(.fractionLength(3)))
+        let after = evaluation.candidateLoss.formatted(.number.precision(.fractionLength(3)))
+        let generalBefore = evaluation.previousGeneralLoss.formatted(.number.precision(.fractionLength(3)))
+        let generalAfter = evaluation.candidateGeneralLoss.formatted(.number.precision(.fractionLength(3)))
+        return Group {
+            LabeledContent("Personalization Loss", value: "\(before) → \(after)")
+            LabeledContent("General Capability Loss", value: "\(generalBefore) → \(generalAfter)")
+            LabeledContent("Held-Out Answers", value: evaluation.heldOutCount.formatted())
+        }
+    }
+
+    private func perform(_ operation: () throws -> Void) {
+        do {
+            try operation()
+        } catch {
+            errorMessage = error.localizedDescription
         }
     }
 }

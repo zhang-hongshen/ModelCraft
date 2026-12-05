@@ -45,7 +45,7 @@ public enum ToolDefinition {
             SearchTool.allTools,
             ScheduleTool.allTools,
             ModelCraftTool.allTools,
-        ].flatMap { $0 }.map(\.schema)
+        ].flatMap { $0 }.map(\.schema) + GenerationGroupTool.schemas
     }
 
     /// When tools load on demand, a thread starts with the core tools, the installed connectors'

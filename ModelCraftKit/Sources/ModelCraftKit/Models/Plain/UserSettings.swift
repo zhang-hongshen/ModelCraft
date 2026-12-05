@@ -14,6 +14,14 @@ public class UserSettings {
     /// The app's one editor, shared with tools so the Settings window shows their changes.
     public static let shared = UserSettings()
 
+    public internal(set) var modelEvolutionEnabled = UserDefaults.modelCraft.value(
+        forKey: UserDefaults.modelEvolutionEnabled, default: UserDefaultSettings.modelEvolutionEnabled
+    ) {
+        didSet {
+            UserDefaults.modelCraft.set(modelEvolutionEnabled, forKey: UserDefaults.modelEvolutionEnabled)
+        }
+    }
+
     public var imageGenerationModelID = UserDefaults.modelCraft.string(
         forKey: UserDefaults.imageGenerationModelID
     ) ?? "sdxl-turbo" {
