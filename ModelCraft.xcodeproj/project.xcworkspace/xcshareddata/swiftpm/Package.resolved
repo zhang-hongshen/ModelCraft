@@ -1,5 +1,5 @@
 {
-  "originHash" : "ae24e7569dbfa4c31d1c3455cfb7cda2f9d88b38875616f0e6198c13a4998970",
+  "originHash" : "09d361c81411e15af710abfe69c5253d8c6b6a8e367aef46e0682aa5219f1298",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -81,6 +81,15 @@
       }
     },
     {
+      "identity" : "modelcraftkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/zhang-hongshen/ModelCraftKit.git",
+      "state" : {
+        "revision" : "92bf2b295ee7596dff67b49c82032dd33a31836e",
+        "version" : "0.2.0"
+      }
+    },
+    {
       "identity" : "runestone",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/simonbs/Runestone",
@@ -130,8 +139,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-collections.git",
       "state" : {
-        "revision" : "88754449ab766a739610b660e117762115fabc9c",
-        "version" : "1.7.6"
+        "revision" : "1fafba0208bc3daf47ecd707fc41d2f40c4337e7",
+        "version" : "1.7.7"
       }
     },
     {
@@ -157,8 +166,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/huggingface/swift-jinja.git",
       "state" : {
-        "revision" : "3104efda56131c37dda52e9142f02cc2425c02e6",
-        "version" : "3.2.1"
+        "revision" : "cf4b7a9ede19e5475c211986c03fe0ac5a5b2abb",
+        "version" : "3.3.0"
       }
     },
     {
@@ -184,8 +193,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-nio.git",
       "state" : {
-        "revision" : "2f58d8ef84438d6517fc78bcea2f8527e3c72936",
-        "version" : "2.105.0"
+        "revision" : "7b21dca05cdb80b9806b3000ccc375d3306544e5",
+        "version" : "2.105.3"
       }
     },
     {

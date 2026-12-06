@@ -5,6 +5,8 @@
 //  Created by Hongshen on 26/2/25.
 //
 
+import Combine
+import SwiftData
 import ModelCraftKit
 import SwiftUI
 
@@ -30,6 +32,18 @@ class GlobalStore {
     struct ThreadRequest: Equatable {
         let content: String
         let files: [URL]
+    }
+
+    private var contextWillSave: AnyCancellable?
+
+    init() {
+        let context = ModelContainer.shared.mainContext
+        contextWillSave = NotificationCenter.default.publisher(for: ModelContext.willSave, object: context)
+            .sink { [weak self] _ in
+                guard let self, case .thread(let selected) = currentTab,
+                      context.deletedModelsArray.contains(where: { $0 === selected }) else { return }
+                startNewThread()
+            }
     }
 
     func startNewThread(in project: Project? = nil) {

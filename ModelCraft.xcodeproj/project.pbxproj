@@ -22,6 +22,7 @@
 		70271B5E2BC1A97900E21A6E /* ModelStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70271B5D2BC1A97900E21A6E /* ModelStore.swift */; };
 		702A313B2F7EBA15009CE217 /* ProjectThreadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 702A313A2F7EBA12009CE217 /* ProjectThreadView.swift */; };
 		70321DD12FB8BEFA00A56C75 /* AppNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70321DD02FB8BEFA00A56C75 /* AppNavigationView.swift */; };
+		C127C0019D4124ECFF012000 /* NavigationTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = C127C0019D4124ECFF012001 /* NavigationTools.swift */; };
 		70321DD32FB8C04600A56C75 /* AppDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70321DD22FB8C04600A56C75 /* AppDetailView.swift */; };
 		704DEF652F63C94C00BA7F4C /* ViewMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 704DEF642F63C94900BA7F4C /* ViewMode.swift */; };
 		705483F62BBE96AF00256094 /* DownloadedModelsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 705483F52BBE96AF00256094 /* DownloadedModelsView.swift */; };
@@ -163,6 +164,7 @@
 		70271B5D2BC1A97900E21A6E /* ModelStore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ModelStore.swift; sourceTree = "<group>"; };
 		702A313A2F7EBA12009CE217 /* ProjectThreadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectThreadView.swift; sourceTree = "<group>"; };
 		70321DD02FB8BEFA00A56C75 /* AppNavigationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigationView.swift; sourceTree = "<group>"; };
+		C127C0019D4124ECFF012001 /* NavigationTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationTools.swift; sourceTree = "<group>"; };
 		70321DD22FB8C04600A56C75 /* AppDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDetailView.swift; sourceTree = "<group>"; };
 		7045BF462BB3FE0A00CE61D1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		704DEF642F63C94900BA7F4C /* ViewMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewMode.swift; sourceTree = "<group>"; };
@@ -424,6 +426,7 @@
 				7045BF462BB3FE0A00CE61D1 /* Info.plist */,
 				70321DD22FB8C04600A56C75 /* AppDetailView.swift */,
 				70321DD02FB8BEFA00A56C75 /* AppNavigationView.swift */,
+				C127C0019D4124ECFF012001 /* NavigationTools.swift */,
 				70CE60692BAD2D4500A2D0B0 /* ContentView.swift */,
 				70CE60672BAD2D4500A2D0B0 /* ModelCraftApp.swift */,
 				7A0201010000000000000004 /* AppUpdates.swift */,
@@ -697,7 +700,7 @@
 			packageReferences = (
 				7A0201010000000000000002 /* XCRemoteSwiftPackageReference "Sparkle" */,
 				70CC000630CC000600000006 /* XCRemoteSwiftPackageReference "mlx-swift" */,
-				70CC000330CC000300000003 /* XCLocalSwiftPackageReference "ModelCraftKit" */,
+				70CC000330CC000300000003 /* XCRemoteSwiftPackageReference "ModelCraftKit" */,
 				70C0DE1030C4A00100C0DE10 /* XCRemoteSwiftPackageReference "swift-syntax" */,
 				70A2B0002FFF100000000001 /* XCRemoteSwiftPackageReference "SwiftStreamingMarkdown" */,
 				7021D75E2F84B59F00A2F684 /* XCRemoteSwiftPackageReference "mlx-swift-lm" */,
@@ -811,6 +814,7 @@
 				702A313B2F7EBA15009CE217 /* ProjectThreadView.swift in Sources */,
 				70C22FD72BAFD1B6002754C7 /* NSImage+.swift in Sources */,
 				70321DD12FB8BEFA00A56C75 /* AppNavigationView.swift in Sources */,
+				C127C0019D4124ECFF012000 /* NavigationTools.swift in Sources */,
 				70C0FF1630C0FF1600C0FF16 /* ConnectorsView.swift in Sources */,
 				70D1A0062FD1A00600D1A006 /* Scheduler.swift in Sources */,
 				70D1A00A2FD1A00A00D1A00A /* SchedulesView.swift in Sources */,
@@ -1279,14 +1283,15 @@
 				minimumVersion = 0.13.0;
 			};
 		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCLocalSwiftPackageReference section */
-		70CC000330CC000300000003 /* XCLocalSwiftPackageReference "ModelCraftKit" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ModelCraftKit;
+		70CC000330CC000300000003 /* XCRemoteSwiftPackageReference "ModelCraftKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/zhang-hongshen/ModelCraftKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.1.0;
+			};
 		};
-/* End XCLocalSwiftPackageReference section */
+/* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		7A0201010000000000000003 /* Sparkle */ = {
@@ -1301,12 +1306,12 @@
 		};
 		70CC000230CC000200000002 /* ModelCraftKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 70CC000330CC000300000003 /* XCLocalSwiftPackageReference "ModelCraftKit" */;
+			package = 70CC000330CC000300000003 /* XCRemoteSwiftPackageReference "ModelCraftKit" */;
 			productName = ModelCraftKit;
 		};
 		70CC000530CC000500000005 /* ModelCraftKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 70CC000330CC000300000003 /* XCLocalSwiftPackageReference "ModelCraftKit" */;
+			package = 70CC000330CC000300000003 /* XCRemoteSwiftPackageReference "ModelCraftKit" */;
 			productName = ModelCraftKit;
 		};
 		7021D7612F84B59F00A2F684 /* MLXLMCommon */ = {

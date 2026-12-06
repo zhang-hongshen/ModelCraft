@@ -47,21 +47,7 @@ struct ModelCraftApp: App {
             fatalError("Could not recover interrupted tasks: \(error)")
         }
         let globalStore = GlobalStore.shared
-        ModelCraftNavigation.open = { destination in
-            switch destination {
-            case .newThread(let project): globalStore.startNewThread(in: project)
-            case .thread(let thread): globalStore.currentTab = .thread(thread)
-            case .modelStore: globalStore.currentTab = .modelStore
-            case .downloadedModels: globalStore.currentTab = .downloadedModels
-            case .connectors: globalStore.currentTab = .connectors
-            case .schedules: globalStore.currentTab = .schedules
-            }
-        }
-        ModelCraftNavigation.willDeleteThread = { thread in
-            if globalStore.currentTab == .thread(thread) {
-                globalStore.startNewThread()
-            }
-        }
+        NavigationTools.register()
         let localModelStore = LocalModelStore()
         let sttService = STTService()
         self.globalStore = globalStore

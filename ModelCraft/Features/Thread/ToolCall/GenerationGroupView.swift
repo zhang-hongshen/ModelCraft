@@ -7,46 +7,99 @@ struct GenerationGroupCard: View {
     let group: GenerationGroup
 
     @State private var isBrowsing = false
+    @State private var selectionError: String?
 
     var body: some View {
-        Button {
-            isBrowsing = true
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "photo.on.rectangle.angled")
-                    .font(.title2)
-                    .foregroundStyle(.tint)
-                    .accessibilityHidden(true)
-
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(group.displayName)
-                        .font(.headline)
-                        .lineLimit(1)
-                    Text("\(group.items.filter { $0.status == .completed }.count) of \(group.items.count) complete")
-                        .font(.caption)
+        VStack(alignment: .leading, spacing: 8) {
+            Button {
+                isBrowsing = true
+            } label: {
+                HStack {
+                    Text(group.displayName).font(.headline)
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }
-
-                Spacer(minLength: 12)
-
-                if group.items.contains(where: { $0.status.isPending }) {
-                    ProgressView()
-                        .controlSize(.small)
-                        .accessibilityLabel("Generating")
-                }
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
             }
-            .padding(12)
-            .frame(maxWidth: 360)
-            .background(.quaternary.opacity(0.6), in: RoundedRectangle(cornerRadius: 12))
-            .contentShape(RoundedRectangle(cornerRadius: 12))
+            .buttonStyle(.plain)
+
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 8)], spacing: 8) {
+                ForEach(group.items) { item in
+                    Button {
+                        do {
+                            try message.selectGenerationItem(item.id)
+                            isBrowsing = true
+                        } catch {
+                            selectionError = error.localizedDescription
+                        }
+                    } label: {
+                        RoundedRectangle(cornerRadius: 10)
+                            .fill(.quaternary)
+                            .aspectRatio(1, contentMode: .fit)
+                            .overlay {
+                                if let url = item.url {
+                                    if item.request.kind == .image {
+                                        GenerationImageTile(url: url)
+                                            .fileContextMenu(url)
+                                    } else {
+                                        FileThumbnail(url: url, frameWidth: 512)
+                                            .fileContextMenu(url)
+                                    }
+                                } else {
+                                    VStack(spacing: 8) {
+                                        if item.status == .generating {
+                                            ProgressView().controlSize(.small)
+                                        } else {
+                                            Image(systemName: item.status.symbol)
+                                        }
+                                        Text(item.progressDescription).font(.callout)
+                                    }
+                                    .multilineTextAlignment(.center)
+                                    .padding(8)
+                                }
+                            }
+                            .clipShape(.rect(cornerRadius: 10))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text(item.request.prompt))
+                    .accessibilityValue(Text(item.progressDescription))
+                }
+            }
         }
-        .buttonStyle(.plain)
+        .frame(maxWidth: 600, alignment: .leading)
+        .alert("Generation Group Error", isPresented: Binding(
+            get: { selectionError != nil }, set: { if !$0 { selectionError = nil } }
+        )) {
+            Button("OK") { selectionError = nil }
+        } message: {
+            Text(selectionError ?? "")
+        }
         .sheet(isPresented: $isBrowsing) {
             GenerationGroupBrowser(message: message)
+        }
+    }
+}
+
+private struct GenerationImageTile: View {
+    let url: URL
+    @State private var image: NSImage?
+    @State private var unavailable = false
+
+    var body: some View {
+        Group {
+            if let image {
+                Image(nsImage: image)
+                    .resizable()
+                    .scaledToFit()
+            } else if unavailable {
+                ContentUnavailableView("Media Unavailable", systemImage: "photo.badge.exclamationmark")
+            } else {
+                ProgressView().controlSize(.small)
+            }
+        }
+        .task(id: url) {
+            image = NSImage(contentsOf: url)
+            unavailable = image == nil
         }
     }
 }

@@ -4,16 +4,6 @@
     "" : {
 
     },
-    "%@\n%@ – %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@\n%2$@ – %3$@"
-          }
-        }
-      }
-    },
     "%@ / %@ tokens used" : {
       "localizations" : {
         "en" : {
@@ -27,38 +17,6 @@
     "%@ failed" : {
 
     },
-    "%@ is not accepting connections. Update %@ and allow connections from other apps in its settings." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ is not accepting connections. Update %2$@ and allow connections from other apps in its settings."
-          }
-        }
-      }
-    },
-    "%@ is not installed on this Mac." : {
-
-    },
-    "%@, moved to the next workday on days off" : {
-
-    },
-    "%@, moved to the previous workday on days off" : {
-
-    },
-    "%@, until %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, until %2$@"
-          }
-        }
-      }
-    },
-    "%@, workdays only" : {
-
-    },
     "%@s" : {
 
     },
@@ -66,6 +24,7 @@
 
     },
     "%lld of %lld complete" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -82,6 +41,7 @@
 
     },
     "A batch must contain between 1 and %lld outputs." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -90,18 +50,6 @@
           }
         }
       }
-    },
-    "A weekday is not valid." : {
-
-    },
-    "A workday position must be from 1 through 23 or from -1 through -23." : {
-
-    },
-    "A workday position needs a weekly, monthly, or yearly schedule." : {
-
-    },
-    "A workday position replaces weekdays and days of the month; choose one or the other." : {
-
     },
     "Accessibility" : {
       "localizations" : {
@@ -147,6 +95,7 @@
       }
     },
     "Add Prompt" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -228,12 +177,6 @@
         }
       }
     },
-    "An hourly schedule can only skip days that are not workdays, not move to another day." : {
-
-    },
-    "Any window on screen" : {
-
-    },
     "Appearance" : {
       "localizations" : {
         "zh-Hans" : {
@@ -277,9 +220,6 @@
         }
       }
     },
-    "AppleScript failed" : {
-
-    },
     "Are you sure to delete these models" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -312,6 +252,7 @@
       }
     },
     "Ask Every Time" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -328,6 +269,7 @@
 
     },
     "Asked a question" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -338,6 +280,7 @@
       }
     },
     "Asked questions" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -348,6 +291,7 @@
       }
     },
     "Aspect Ratio" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -358,6 +302,7 @@
       }
     },
     "Assistant" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -367,13 +312,8 @@
         }
       }
     },
-    "Audio created" : {
-
-    },
-    "Audio creation failed" : {
-
-    },
     "Auto" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -420,6 +360,7 @@
 
     },
     "Blocked" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -440,12 +381,6 @@
         }
       }
     },
-    "Browse and edit the keys in your Redis databases." : {
-
-    },
-    "Browse and play the movies, TV shows, and music in your media library." : {
-
-    },
     "Browse Files" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -456,12 +391,6 @@
           }
         }
       }
-    },
-    "Calendar operation failed" : {
-
-    },
-    "Calendar update failed" : {
-
     },
     "Calendars" : {
       "localizations" : {
@@ -497,6 +426,7 @@
 
     },
     "Cancelled" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -507,21 +437,6 @@
       }
     },
     "Category" : {
-
-    },
-    "Changed a scheduled task" : {
-
-    },
-    "Changed ModelCraft" : {
-
-    },
-    "Changed scheduled tasks" : {
-
-    },
-    "Changed settings" : {
-
-    },
-    "Changing settings" : {
 
     },
     "Chat" : {
@@ -547,19 +462,6 @@
         }
       }
     },
-    "Chat: %@\nDelete all messages, originating tasks and the thread folder." : {
-
-    },
-    "Chat: %@\nDelete from user message %@ through the end." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Chat: %1$@\nDelete from user message %2$@ through the end."
-          }
-        }
-      }
-    },
     "Chats" : {
       "localizations" : {
         "zh-Hans" : {
@@ -580,12 +482,6 @@
         }
       }
     },
-    "Checked ModelCraft" : {
-
-    },
-    "Checked scheduled tasks" : {
-
-    },
     "Checked When App Runs" : {
       "localizations" : {
         "zh-Hans" : {
@@ -595,12 +491,6 @@
           }
         }
       }
-    },
-    "Checked workdays" : {
-
-    },
-    "Checking workdays" : {
-
     },
     "Choose File" : {
 
@@ -636,6 +526,7 @@
 
     },
     "Choose valid video parameters for every video request." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -646,15 +537,6 @@
       }
     },
     "Choose which actions run without asking" : {
-
-    },
-    "Choosing %@" : {
-
-    },
-    "Choosing %@ failed" : {
-
-    },
-    "Chose %@" : {
 
     },
     "Chosen days" : {
@@ -673,9 +555,6 @@
         }
       }
     },
-    "Click in %@ failed" : {
-
-    },
     "Clicked (%lf, %lf)" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -693,12 +572,6 @@
         }
       }
     },
-    "Clicked in %@" : {
-
-    },
-    "Clicking in %@" : {
-
-    },
     "Close Inspector" : {
       "localizations" : {
         "zh-Hans" : {
@@ -713,6 +586,7 @@
 
     },
     "Command failed" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -789,6 +663,7 @@
       }
     },
     "Controlled the computer" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -857,13 +732,8 @@
         }
       }
     },
-    "Created a chat" : {
-
-    },
-    "Created a project" : {
-
-    },
     "Created a video" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -874,6 +744,7 @@
       }
     },
     "Created an image" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -884,6 +755,7 @@
       }
     },
     "Created audio" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -894,6 +766,7 @@
       }
     },
     "Created audio clips" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -904,6 +777,7 @@
       }
     },
     "Created images" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -913,10 +787,8 @@
         }
       }
     },
-    "Created Mail draft" : {
-
-    },
     "Created videos" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -926,16 +798,8 @@
         }
       }
     },
-    "Creating a chat" : {
-
-    },
-    "Creating a project" : {
-
-    },
-    "Creating audio" : {
-
-    },
     "Creating image" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -945,10 +809,8 @@
         }
       }
     },
-    "Creating Mail draft" : {
-
-    },
     "Creating video" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -987,25 +849,17 @@
     "Date" : {
 
     },
-    "day %@" : {
-
-    },
     "Day Off" : {
 
     },
     "Days" : {
 
     },
-    "Days of the month can be chosen only for a monthly or yearly schedule." : {
-
-    },
-    "Days of the month must be from 1 through 31, or -1 for the last day." : {
-
-    },
     "Days Off" : {
 
     },
     "Decoding image..." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1016,6 +870,7 @@
       }
     },
     "Decoding..." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1105,13 +960,8 @@
     "Deleted" : {
 
     },
-    "Deleted %@" : {
-
-    },
-    "Deleted a chat" : {
-
-    },
     "Deleted a file" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1121,13 +971,8 @@
         }
       }
     },
-    "Deleted a scheduled task" : {
-
-    },
-    "Deleted chat messages" : {
-
-    },
     "Deleted files" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1140,19 +985,8 @@
     "Deleting" : {
 
     },
-    "Deleting %@" : {
-
-    },
-    "Deleting a chat" : {
-
-    },
-    "Deleting a scheduled task" : {
-
-    },
-    "Deleting chat messages" : {
-
-    },
     "Deleting..." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1231,6 +1065,7 @@
       }
     },
     "Downloading image model %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1250,16 +1085,8 @@
         }
       }
     },
-    "Dragged in %@" : {
-
-    },
-    "Dragging in %@" : {
-
-    },
-    "Dragging in %@ failed" : {
-
-    },
     "Duration" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1285,10 +1112,8 @@
     "Edited" : {
 
     },
-    "Edited %@" : {
-
-    },
     "Edited a file" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1299,6 +1124,7 @@
       }
     },
     "Edited files" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1311,9 +1137,6 @@
     "Editing" : {
 
     },
-    "Editing %@" : {
-
-    },
     "Enabled" : {
 
     },
@@ -1324,6 +1147,7 @@
 
     },
     "Enter a prompt for every generation request." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1339,96 +1163,17 @@
     "Every %lld day(s)" : {
 
     },
-    "Every %lld days at %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Every %1$lld days at %2$@"
-          }
-        }
-      }
-    },
     "Every %lld hour(s)" : {
-
-    },
-    "Every %lld hours" : {
 
     },
     "Every %lld month(s)" : {
 
     },
-    "Every %lld months on %@ at %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Every %1$lld months on %2$@ at %3$@"
-          }
-        }
-      }
-    },
     "Every %lld week(s)" : {
 
     },
-    "Every %lld weeks on %@ at %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Every %1$lld weeks on %2$@ at %3$@"
-          }
-        }
-      }
-    },
     "Every %lld year(s)" : {
 
-    },
-    "Every %lld years in %@ on %@ at %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Every %1$lld years in %2$@ on %3$@ at %4$@"
-          }
-        }
-      }
-    },
-    "Every day at %@" : {
-
-    },
-    "Every hour" : {
-
-    },
-    "Every month on %@ at %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Every month on %1$@ at %2$@"
-          }
-        }
-      }
-    },
-    "Every week on %@ at %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Every week on %1$@ at %2$@"
-          }
-        }
-      }
-    },
-    "Every year in %@ on %@ at %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Every year in %1$@ on %2$@ at %3$@"
-          }
-        }
-      }
     },
     "Exception" : {
 
@@ -1448,6 +1193,7 @@
       }
     },
     "Execution started." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1458,6 +1204,7 @@
       }
     },
     "Execution stopped. Continue when you are ready." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1468,6 +1215,7 @@
       }
     },
     "Execution was interrupted by an app restart. Check recorded tool results and current files before repeating any side effect. Continue when the user requests it." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1507,16 +1255,6 @@
         }
       }
     },
-    "Exported %lld of %lld files. %@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已导出 %1$lld 个文件，共 %2$lld 个。%3$@"
-          }
-        }
-      }
-    },
     "Export…" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1527,7 +1265,18 @@
         }
       }
     },
+    "Exported %lld of %lld files. %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已导出 %1$lld 个文件，共 %2$lld 个。%3$@"
+          }
+        }
+      }
+    },
     "Failed" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1540,19 +1289,7 @@
     "Failed to delete" : {
 
     },
-    "Failed to delete %@" : {
-
-    },
     "Failed to edit" : {
-
-    },
-    "Failed to edit %@" : {
-
-    },
-    "Failed to list directory" : {
-
-    },
-    "Failed to list running applications" : {
 
     },
     "Failed to load map" : {
@@ -1589,6 +1326,7 @@
       }
     },
     "Failed to read %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1643,6 +1381,7 @@
       }
     },
     "Fetched a web page" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1651,11 +1390,9 @@
           }
         }
       }
-    },
-    "Fetched web page" : {
-
     },
     "Fetched web pages" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1664,9 +1401,6 @@
           }
         }
       }
-    },
-    "Fetching web page" : {
-
     },
     "File Preview" : {
 
@@ -1681,12 +1415,6 @@
         }
       }
     },
-    "Finding elements in %@" : {
-
-    },
-    "Finding elements in %@ failed" : {
-
-    },
     "Fit" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1697,13 +1425,11 @@
         }
       }
     },
-    "Found elements in %@" : {
-
-    },
     "Frequency" : {
 
     },
     "Full Access" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1744,6 +1470,7 @@
       }
     },
     "Generate %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1764,6 +1491,7 @@
       }
     },
     "Generated a media group" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1774,6 +1502,7 @@
       }
     },
     "Generating" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1784,6 +1513,7 @@
       }
     },
     "Generating a media group" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1794,6 +1524,7 @@
       }
     },
     "Generating image" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1804,6 +1535,7 @@
       }
     },
     "Generating image %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1814,6 +1546,7 @@
       }
     },
     "Generating video %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1938,6 +1671,7 @@
       }
     },
     "Image created" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1948,6 +1682,7 @@
       }
     },
     "Image creation failed" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1981,6 +1716,7 @@
       }
     },
     "Incompatible" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2078,6 +1814,7 @@
       }
     },
     "Listed a directory" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2088,6 +1825,7 @@
       }
     },
     "Listed directories" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2096,12 +1834,6 @@
           }
         }
       }
-    },
-    "Listed directory" : {
-
-    },
-    "Listed running applications" : {
-
     },
     "Listening" : {
       "localizations" : {
@@ -2113,16 +1845,11 @@
         }
       }
     },
-    "Listing directory" : {
-
-    },
-    "Listing running applications" : {
-
-    },
     "Load tools when needed" : {
 
     },
     "Loaded a skill" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2132,10 +1859,8 @@
         }
       }
     },
-    "Loaded skill %@" : {
-
-    },
     "Loaded skills" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2154,9 +1879,6 @@
           }
         }
       }
-    },
-    "Loading skill %@" : {
-
     },
     "LTX Video" : {
       "localizations" : {
@@ -2178,13 +1900,8 @@
         }
       }
     },
-    "Mail draft creation failed" : {
-
-    },
-    "Mail operation failed" : {
-
-    },
     "Map search failed" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2206,6 +1923,7 @@
       }
     },
     "Media group failed" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2216,6 +1934,7 @@
       }
     },
     "Media Type" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2325,12 +2044,6 @@
     "Months" : {
 
     },
-    "Months can be chosen only for a yearly schedule." : {
-
-    },
-    "Months must be from 1 through 12." : {
-
-    },
     "More" : {
 
     },
@@ -2369,16 +2082,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新建对话"
-          }
-        }
-      }
-    },
-    "New Generation Group" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新建生成组"
           }
         }
       }
@@ -2549,12 +2252,6 @@
         }
       }
     },
-    "Notes operation failed" : {
-
-    },
-    "Notes update failed" : {
-
-    },
     "Notifications" : {
       "localizations" : {
         "zh-Hans" : {
@@ -2581,16 +2278,10 @@
         }
       }
     },
-    "Omni" : {
-
-    },
     "On" : {
 
     },
     "Once" : {
-
-    },
-    "Once on %@" : {
 
     },
     "Open Image" : {
@@ -2623,19 +2314,10 @@
         }
       }
     },
-    "Opened %@" : {
-
-    },
     "Opened a chat" : {
 
     },
     "Opened a page" : {
-
-    },
-    "Opening %@" : {
-
-    },
-    "Opening %@ failed" : {
 
     },
     "Opening a chat" : {
@@ -2668,6 +2350,7 @@
       }
     },
     "Performance Limited" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2736,15 +2419,6 @@
         }
       }
     },
-    "Pressed %@" : {
-
-    },
-    "Pressing %@" : {
-
-    },
-    "Pressing %@ failed" : {
-
-    },
     "Previous" : {
       "localizations" : {
         "zh-Hans" : {
@@ -2756,9 +2430,6 @@
       }
     },
     "Project" : {
-
-    },
-    "Project creation failed" : {
 
     },
     "Project Documentation" : {
@@ -2781,12 +2452,6 @@
           }
         }
       }
-    },
-    "Project rename failed" : {
-
-    },
-    "Project search failed" : {
-
     },
     "Projects" : {
       "localizations" : {
@@ -2815,9 +2480,6 @@
     "Public holidays for %@ aren't available yet. Until they load, those years follow the weekend only." : {
 
     },
-    "Put sung vocals on pitch and export the corrected audio." : {
-
-    },
     "Queued" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2833,6 +2495,7 @@
 
     },
     "Ran a command" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2843,6 +2506,7 @@
       }
     },
     "Ran a script" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2853,6 +2517,7 @@
       }
     },
     "Ran a search" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2862,10 +2527,8 @@
         }
       }
     },
-    "Ran AppleScript" : {
-
-    },
     "Ran commands" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2876,6 +2539,7 @@
       }
     },
     "Ran scripts" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2886,6 +2550,7 @@
       }
     },
     "Ran searches" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2905,10 +2570,8 @@
         }
       }
     },
-    "Read %@" : {
-
-    },
     "Read a file" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2917,17 +2580,9 @@
           }
         }
       }
-    },
-    "Read Calendar" : {
-
-    },
-    "Read chat messages" : {
-
-    },
-    "Read chats" : {
-
     },
     "Read files" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2937,13 +2592,8 @@
         }
       }
     },
-    "Read Mail" : {
-
-    },
-    "Read Notes" : {
-
-    },
     "Read Only" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2952,18 +2602,6 @@
           }
         }
       }
-    },
-    "Read projects" : {
-
-    },
-    "Read Reminders" : {
-
-    },
-    "Read scheduled tasks" : {
-
-    },
-    "Read settings" : {
-
     },
     "Reading" : {
       "localizations" : {
@@ -2975,46 +2613,8 @@
         }
       }
     },
-    "Reading %@" : {
-
-    },
-    "Reading Calendar" : {
-
-    },
-    "Reading chat messages" : {
-
-    },
-    "Reading chats" : {
-
-    },
-    "Reading Mail" : {
-
-    },
-    "Reading Notes" : {
-
-    },
-    "Reading projects" : {
-
-    },
-    "Reading projects failed" : {
-
-    },
-    "Reading Reminders" : {
-
-    },
-    "Reading scheduled tasks" : {
-
-    },
-    "Reading scheduled tasks failed" : {
-
-    },
-    "Reading settings" : {
-
-    },
-    "Reading settings failed" : {
-
-    },
     "Ready to Continue" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3073,12 +2673,6 @@
         }
       }
     },
-    "Reminders operation failed" : {
-
-    },
-    "Reminders update failed" : {
-
-    },
     "Remove" : {
       "localizations" : {
         "zh-Hans" : {
@@ -3106,6 +2700,7 @@
       }
     },
     "Remove Prompt" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3158,18 +2753,6 @@
         }
       }
     },
-    "Renamed a chat" : {
-
-    },
-    "Renamed a project" : {
-
-    },
-    "Renaming a chat" : {
-
-    },
-    "Renaming a project" : {
-
-    },
     "Repeat" : {
 
     },
@@ -3198,6 +2781,7 @@
       }
     },
     "Resolution" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3272,6 +2856,7 @@
 
     },
     "Running a command" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3280,9 +2865,6 @@
           }
         }
       }
-    },
-    "Running AppleScript" : {
-
     },
     "Runs" : {
 
@@ -3329,6 +2911,7 @@
       }
     },
     "Saving image..." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3348,21 +2931,6 @@
         }
       }
     },
-    "Scheduled a task" : {
-
-    },
-    "Scheduled task deletion failed" : {
-
-    },
-    "Scheduled task update failed" : {
-
-    },
-    "Scheduling a task" : {
-
-    },
-    "Scheduling failed" : {
-
-    },
     "Screen Recording" : {
       "localizations" : {
         "zh-Hans" : {
@@ -3372,9 +2940,6 @@
           }
         }
       }
-    },
-    "Screenshot of %@ failed" : {
-
     },
     "Script" : {
       "extractionState" : "stale",
@@ -3387,15 +2952,6 @@
         }
       }
     },
-    "Scrolled in %@" : {
-
-    },
-    "Scrolling in %@" : {
-
-    },
-    "Scrolling in %@ failed" : {
-
-    },
     "Search Tasks" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3407,28 +2963,8 @@
         }
       }
     },
-    "Search the pages, databases, and notes in your knowledge base." : {
-
-    },
-    "Searched map for %@" : {
-
-    },
-    "Searched project for %@" : {
-
-    },
-    "Searched tools for %@" : {
-
-    },
-    "Searching map for %@" : {
-
-    },
-    "Searching project for %@" : {
-
-    },
-    "Searching tools for %@" : {
-
-    },
     "Select a model for each media type in Settings." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3484,9 +3020,6 @@
         }
       }
     },
-    "Settings change failed" : {
-
-    },
     "Shortcuts" : {
       "localizations" : {
         "zh-Hans" : {
@@ -3508,9 +3041,6 @@
       }
     },
     "Size %@" : {
-
-    },
-    "Skill loading failed" : {
 
     },
     "Skills" : {
@@ -3575,6 +3105,9 @@
     "Starts" : {
 
     },
+    "Status" : {
+
+    },
     "Stop" : {
       "localizations" : {
         "zh-Hans" : {
@@ -3595,6 +3128,7 @@
 
     },
     "Stopped" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3625,9 +3159,6 @@
       }
     },
     "System prompt" : {
-
-    },
-    "Taking a screenshot of %@" : {
 
     },
     "Taking screenshot" : {
@@ -3673,31 +3204,14 @@
         }
       }
     },
-    "Text" : {
-
-    },
     "The `ui` block failed: %@. Rewrite it with the supported SwiftUI subset." : {
-
-    },
-    "The end must be after the start." : {
-
-    },
-    "the first workday" : {
-
-    },
-    "The interval must be from 1 through 1000." : {
-
-    },
-    "the last day" : {
-
-    },
-    "the last workday" : {
 
     },
     "The model %@ is not downloaded." : {
 
     },
     "The model returned an empty context checkpoint." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3708,15 +3222,6 @@
       }
     },
     "The run finished." : {
-
-    },
-    "the screen" : {
-
-    },
-    "the second workday" : {
-
-    },
-    "the second-to-last workday" : {
 
     },
     "The session ended before this tool returned." : {
@@ -3730,10 +3235,8 @@
         }
       }
     },
-    "the third workday" : {
-
-    },
     "The thread is busy. Try again after the current response." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3771,6 +3274,7 @@
       }
     },
     "This task is already running." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3786,17 +3290,8 @@
     "Time" : {
 
     },
-    "To: %@\nSubject: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "To: %1$@\nSubject: %2$@"
-          }
-        }
-      }
-    },
     "Took a screenshot" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3805,11 +3300,9 @@
           }
         }
       }
-    },
-    "Took a screenshot of %@" : {
-
     },
     "Took screenshots" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3818,12 +3311,6 @@
           }
         }
       }
-    },
-    "Tool" : {
-
-    },
-    "Tool search failed" : {
-
     },
     "Tools" : {
 
@@ -3868,21 +3355,6 @@
         }
       }
     },
-    "Typed in %@" : {
-
-    },
-    "Typing in %@" : {
-
-    },
-    "Typing in %@ failed" : {
-
-    },
-    "Unable to create an image generator with model ID '%@'." : {
-
-    },
-    "Unable to open the image file." : {
-
-    },
     "Unchanged" : {
 
     },
@@ -3892,13 +3364,11 @@
     "Unknown" : {
 
     },
-    "Unknown Tool Call" : {
-
-    },
     "Unsupported audio type" : {
 
     },
     "Untitled Task" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3911,40 +3381,8 @@
     "Upcoming Runs" : {
 
     },
-    "Updated a scheduled task" : {
-
-    },
-    "Updated Calendar" : {
-
-    },
-    "Updated Notes" : {
-
-    },
-    "Updated Reminders" : {
-
-    },
-    "Updated workdays" : {
-
-    },
-    "Updating a scheduled task" : {
-
-    },
-    "Updating Calendar" : {
-
-    },
-    "Updating Notes" : {
-
-    },
-    "Updating Reminders" : {
-
-    },
-    "Updating workdays" : {
-
-    },
-    "Used %@" : {
-
-    },
     "Used an app" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3955,6 +3393,7 @@
       }
     },
     "Used apps" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -4018,16 +3457,8 @@
         }
       }
     },
-    "User input cancelled" : {
-
-    },
-    "User input received" : {
-
-    },
-    "Using %@" : {
-
-    },
     "Versions: %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -4048,6 +3479,7 @@
       }
     },
     "Video created" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -4058,6 +3490,7 @@
       }
     },
     "Video creation failed" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -4089,6 +3522,7 @@
       }
     },
     "Vision" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -4117,10 +3551,8 @@
         }
       }
     },
-    "Waiting for user input" : {
-
-    },
     "Waiting to delete" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -4131,6 +3563,7 @@
       }
     },
     "Waiting to download" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -4140,13 +3573,7 @@
         }
       }
     },
-    "Web fetch failed" : {
-
-    },
     "Weekdays" : {
-
-    },
-    "Weekdays can be chosen only for a weekly schedule." : {
 
     },
     "Weekly" : {
@@ -4158,18 +3585,6 @@
     "Workday" : {
 
     },
-    "workday %lld" : {
-
-    },
-    "workday %lld from the end" : {
-
-    },
-    "Workday check failed" : {
-
-    },
-    "Workday update failed" : {
-
-    },
     "Workdays" : {
 
     },
@@ -4177,6 +3592,7 @@
 
     },
     "Working" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -4223,6 +3639,7 @@
       }
     },
     "Writing video..." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -4269,6 +3686,7 @@
 
     },
     "You" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -4297,15 +3715,6 @@
           }
         }
       }
-    },
-    "Zoomed into %@" : {
-
-    },
-    "Zooming into %@" : {
-
-    },
-    "Zooming into %@ failed" : {
-
     }
   },
   "version" : "1.0"
