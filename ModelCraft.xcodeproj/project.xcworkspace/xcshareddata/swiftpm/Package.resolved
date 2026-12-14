@@ -85,8 +85,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/zhang-hongshen/ModelCraftKit.git",
       "state" : {
-        "revision" : "92bf2b295ee7596dff67b49c82032dd33a31836e",
-        "version" : "0.2.0"
+        "revision" : "7d0217db9357841b482111303b6acc7b2c1ba35f",
+        "version" : "0.2.1"
       }
     },
     {
