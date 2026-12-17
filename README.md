@@ -2,19 +2,17 @@
 
 <p align="center"><img src="logo.png" alt="ModelCraft" width="160" /></p>
 
-Local-first AI assistant for macOS with local models, agent tools, projects, quick entry and memory.
+Local-first AI assistant for macOS with local models, agent tools, projects, Quick Entry, and memory.
 
 ![ModelCraft chat](Screenshots/chat.png)
 
 ## Features
 
-- Download and run local models for text and multimodal conversations.
-- Use agent tools for files, commands, web access, connected apps and screen interaction.
-- Keep conversations and reference files together in projects.
-- Open Quick Entry with a global shortcut and include current files, web pages, selected text or images.
-- Inspect delegated tasks and conversation branches.
-- Dictate into the composer with local speech recognition.
-- Run scheduled tasks and generate images, audio, music or video with supported models.
+- Chat with local text, vision, and voice models—completely private and offline.
+- Automate files, terminal commands, connected apps, and screen workflows with built-in agent tools.
+- Organize conversations, reference files, and persistent memory inside projects.
+- Summon Quick Entry anywhere to act on selected text, files, web pages, or screenshots.
+- Schedule recurring tasks and generate images, audio, and video locally.
 
 ## Requirements
 
