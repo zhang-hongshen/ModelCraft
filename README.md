@@ -2,7 +2,7 @@
 
 <p align="center"><img src="logo.png" alt="ModelCraft" width="160" /></p>
 
-Local-first AI assistant for macOS with MLX models, agent tools, projects, quick entry and session import.
+Local-first AI assistant for macOS with local models, agent tools, projects, quick entry and memory.
 
 ![ModelCraft chat](Screenshots/chat.png)
 
@@ -19,25 +19,18 @@ Local-first AI assistant for macOS with MLX models, agent tools, projects, quick
 ## Requirements
 
 - macOS 15 or later on Apple silicon.
-- Xcode 27 or later to build from source.
 
 ## Installation
 
-Download the DMG from [GitHub Releases](https://github.com/zhang-hongshen/ModelCraft/releases), open it, and move ModelCraft to Applications. For an ad-hoc signed build, macOS may require approval in System Settings → Privacy & Security.
+1. **Download from GitHub Releases**
 
-## Getting started
+   Download the DMG from [GitHub Releases](https://github.com/zhang-hongshen/ModelCraft/releases), open it, and move ModelCraft to Applications. For an ad-hoc signed build, macOS may require approval in System Settings → Privacy & Security.
 
-1. Download a compatible model from Model Store and start a chat.
-2. Add a project or connector when the task needs files or app tools.
-3. Use Quick Entry for requests from another app, and review approvals in the main window.
+2. **Install via curl**
 
-## Build from source
-
-Open `ModelCraft.xcodeproj` in Xcode, select the `ModelCraft` scheme and My Mac, resolve its Swift packages, then build and run.
-
-## Releases
-
-Pushing an annotated version tag triggers the release workflow. Release titles contain only the version number; release notes contain only the numbered feature list from the tag body.
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/zhang-hongshen/ModelCraft/master/install.sh | sh
+   ```
 
 ## License
 
