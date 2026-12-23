@@ -27,7 +27,7 @@ Local-first AI assistant for macOS with local models, agent tools, projects, Qui
 2. **Install via curl**
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/zhang-hongshen/ModelCraft/master/install.sh | sh
+   curl -fsSL https://raw.githubusercontent.com/zhang-hongshen/ModelCraft/main/install.sh | sh
    ```
 
 ## License
