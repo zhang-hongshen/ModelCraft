@@ -6,12 +6,12 @@
 //
 
 
-@testable import ModelCraftKit
-import class ModelCraftKit.Thread
+@testable import CedarKit
+import class CedarKit.Thread
 import Testing
 import AppKit
 import SwiftUI
-@testable import ModelCraft
+@testable import Cedar
 import MLXLMCommon
 
 final class TagStreamParserTests {
@@ -41,12 +41,12 @@ final class TagStreamParserTests {
     }
 
     @Test func assistantMessagesAfterOneUserArePresentedAsOneTurn() {
-        let firstUser = ModelCraftKit.Message(role: .user, content: "Please inspect this")
-        let prelude = ModelCraftKit.Message(role: .assistant, content: "I will inspect it.")
+        let firstUser = CedarKit.Message(role: .user, content: "Please inspect this")
+        let prelude = CedarKit.Message(role: .assistant, content: "I will inspect it.")
         let toolCall = Self.toolMessage(ToolNames.readFile)
-        let finalAnswer = ModelCraftKit.Message(role: .assistant, content: "It is ready.")
-        let secondUser = ModelCraftKit.Message(role: .user, content: "Thanks")
-        let secondAnswer = ModelCraftKit.Message(role: .assistant, content: "You're welcome.")
+        let finalAnswer = CedarKit.Message(role: .assistant, content: "It is ready.")
+        let secondUser = CedarKit.Message(role: .user, content: "Thanks")
+        let secondAnswer = CedarKit.Message(role: .assistant, content: "You're welcome.")
 
         let items = ConversationContentBuilder.items(from: [
             firstUser, prelude, toolCall, finalAnswer, secondUser, secondAnswer
@@ -70,8 +70,8 @@ final class TagStreamParserTests {
     }
 
     @Test func persistedToolMessagesStayInsideTheAssistantTurn() {
-        let user = ModelCraftKit.Message(role: .user, content: "Inspect this")
-        let tool = ModelCraftKit.Message(
+        let user = CedarKit.Message(role: .user, content: "Inspect this")
+        let tool = CedarKit.Message(
             role: .tool,
             content: "tool result",
             toolCall: ToolCall(function: .init(
@@ -80,7 +80,7 @@ final class TagStreamParserTests {
             )),
             toolCallResult: .success()
         )
-        let answer = ModelCraftKit.Message(role: .assistant, content: "Done")
+        let answer = CedarKit.Message(role: .assistant, content: "Done")
 
         let items = ConversationContentBuilder.items(from: [user, tool, answer])
 
@@ -97,7 +97,7 @@ final class TagStreamParserTests {
         let messages = [
             Self.toolMessage(ToolNames.readFile),
             Self.toolMessage(ToolNames.writeFile),
-            ModelCraftKit.Message(role: .assistant, content: "The files are ready."),
+            CedarKit.Message(role: .assistant, content: "The files are ready."),
             Self.toolMessage(ToolNames.executeCommand)
         ]
 
@@ -123,7 +123,7 @@ final class TagStreamParserTests {
 
     @Test func assistantTextBetweenToolMessagesBreaksTheToolGroup() {
         let firstTool = Self.toolMessage(ToolNames.readFile)
-        let assistantText = ModelCraftKit.Message(
+        let assistantText = CedarKit.Message(
             role: .assistant,
             content: "I will update the file next.",
             toolCall: ToolCall(function: .init(
@@ -148,7 +148,7 @@ final class TagStreamParserTests {
     @Test @MainActor
     func toolExecutionPersistsASeparateToolMessage() async throws {
         let model = LocalModel(id: "test-tool-storage", size: 0)
-        let thread = ModelCraftKit.Thread()
+        let thread = CedarKit.Thread()
         let toolCall = ToolCall(
             function: .init(name: "test_tool", arguments: [:]))
         let toolResult = CallToolResult.success(
@@ -205,7 +205,7 @@ final class TagStreamParserTests {
     @Test @MainActor
     func assistantIsGeneratingBeforeTheFirstTokenArrives() async throws {
         let model = LocalModel(id: "test-initial-generation-status", size: 0)
-        let thread = ModelCraftKit.Thread()
+        let thread = CedarKit.Thread()
         var streamContinuation: AsyncStream<Generation>.Continuation?
 
         let executor = AgentExecutor(
@@ -310,8 +310,8 @@ final class TagStreamParserTests {
         _ = try await command.value
     }
 
-    private static func toolMessage(_ name: String) -> ModelCraftKit.Message {
-        ModelCraftKit.Message(
+    private static func toolMessage(_ name: String) -> CedarKit.Message {
+        CedarKit.Message(
             role: .tool,
             toolCall: ToolCall(function: .init(name: name, arguments: [:])),
             toolCallResult: .success()

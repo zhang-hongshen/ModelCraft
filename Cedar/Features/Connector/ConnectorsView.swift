@@ -3,7 +3,7 @@
 //  Cedar
 //
 
-import ModelCraftKit
+import CedarKit
 import SwiftUI
 
 struct ConnectorsView: View {

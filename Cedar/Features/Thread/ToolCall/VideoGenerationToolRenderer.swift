@@ -5,7 +5,7 @@
 //  Created by Hongshen on 15/5/26.
 //
 
-import ModelCraftKit
+import CedarKit
 import SwiftUI
 import AVKit
 import MLXLMCommon
@@ -16,7 +16,7 @@ struct VideoGenerationToolRenderer: View {
     let result: CallToolResult?
     let status: ToolCallStatus
     let progress: LTXVideoProgress?
-    let message: ModelCraftKit.Message?
+    let message: CedarKit.Message?
 
     @Environment(CreationStore.self) private var creationStore
 
@@ -25,7 +25,7 @@ struct VideoGenerationToolRenderer: View {
         result: CallToolResult?,
         status: ToolCallStatus,
         progress: LTXVideoProgress? = nil,
-        message: ModelCraftKit.Message? = nil
+        message: CedarKit.Message? = nil
     ) {
         self.toolCall = toolCall
         self.result = result

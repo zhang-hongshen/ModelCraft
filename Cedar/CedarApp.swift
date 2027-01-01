@@ -5,14 +5,14 @@
 //  Created by Hongshen on 22/3/24.
 //
 
-import ModelCraftKit
-import class ModelCraftKit.Thread
+import CedarKit
+import class CedarKit.Thread
 import SwiftUI
 import SwiftData
 
 @main
 struct CedarApp: App {
-    private let appUpdates = AppUpdates()
+    private let appUpdates: AppUpdates
     
     @State private var modelTaskTimer: Timer? = nil
     
@@ -28,8 +28,14 @@ struct CedarApp: App {
     static let mainWindowID = "main"
     
     init() {
+        _ = UserDefaults.cedar
+        appUpdates = AppUpdates()
         _ = NetworkMonitor.shared
-        URL.moveLegacyAppSupportDirectory()
+        do {
+            try URL.moveLegacyAppSupportDirectory()
+        } catch {
+            fatalError("Could not import Cedar data: \(error)")
+        }
         try? FileManager.default.removeItem(at: Message.draftDirectory)
         Thread.linkLegacyMessages()
         do {

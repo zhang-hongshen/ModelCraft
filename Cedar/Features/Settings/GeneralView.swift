@@ -5,7 +5,7 @@
 //  Created by Hongshen on 22/3/24.
 //
 
-import ModelCraftKit
+import CedarKit
 import SwiftUI
 
 struct GeneralView: View {

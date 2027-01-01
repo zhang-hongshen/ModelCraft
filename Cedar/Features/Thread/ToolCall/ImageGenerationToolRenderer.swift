@@ -5,7 +5,7 @@
 //  Created by Hongshen on 15/5/26.
 //
 
-import ModelCraftKit
+import CedarKit
 import SwiftUI
 import MLXLMCommon
 
@@ -17,7 +17,7 @@ struct ImageGenerationToolRenderer: View {
     let result: CallToolResult?
     let status: ToolCallStatus
     let progress: StableDiffusionProgress?
-    let message: ModelCraftKit.Message?
+    let message: CedarKit.Message?
 
     @Environment(CreationStore.self) private var creationStore
 
@@ -26,7 +26,7 @@ struct ImageGenerationToolRenderer: View {
         result: CallToolResult?,
         status: ToolCallStatus,
         progress: StableDiffusionProgress?,
-        message: ModelCraftKit.Message? = nil
+        message: CedarKit.Message? = nil
     ) {
         self.toolCall = toolCall
         self.result = result

@@ -5,8 +5,8 @@
 //  Created by Hongshen on 6/9/26.
 //
 
-import ModelCraftKit
-import class ModelCraftKit.Thread
+import CedarKit
+import class CedarKit.Thread
 import SwiftUI
 
 struct ContextWindowUsageView: View {

@@ -5,7 +5,7 @@
 //  Created by Hongshen on 13/4/24.
 //
 
-import ModelCraftKit
+import CedarKit
 import SwiftUI
 
 struct CopyButton: View {

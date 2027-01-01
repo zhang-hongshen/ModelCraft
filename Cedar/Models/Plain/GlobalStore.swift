@@ -7,8 +7,8 @@
 
 import Combine
 import SwiftData
-import ModelCraftKit
-import class ModelCraftKit.Thread
+import CedarKit
+import class CedarKit.Thread
 import SwiftUI
 
 /// Priority-ordered sidebar state of a thread.

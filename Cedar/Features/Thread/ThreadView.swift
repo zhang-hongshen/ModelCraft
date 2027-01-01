@@ -5,8 +5,8 @@
 //  Created by Hongshen on 23/3/24.
 //
 
-import ModelCraftKit
-import class ModelCraftKit.Thread
+import CedarKit
+import class CedarKit.Thread
 import SwiftUI
 import KeyboardShortcuts
 import SwiftData

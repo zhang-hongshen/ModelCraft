@@ -5,7 +5,7 @@
 //  Created by Hongshen on 30/3/24.
 //
 
-import ModelCraftKit
+import CedarKit
 import AppKit
 
 enum Pasteboard {

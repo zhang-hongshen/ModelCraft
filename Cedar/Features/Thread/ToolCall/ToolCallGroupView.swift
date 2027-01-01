@@ -10,8 +10,8 @@
 //  Cedar
 //
 
-import ModelCraftKit
-import class ModelCraftKit.Thread
+import CedarKit
+import class CedarKit.Thread
 import SwiftUI
 
 struct ToolCallGroupView: View {

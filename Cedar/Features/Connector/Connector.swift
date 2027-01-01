@@ -5,41 +5,42 @@
 
 import AppKit
 import Foundation
-import ModelCraftKit
+import CedarKit
 
 /// A Mac app that Cedar operates through the MCP server the app runs on the loopback interface.
 nonisolated enum Connector: String, CaseIterable, Identifiable, Sendable {
-    case arthub
-    case cellar
-    case container
-    case ferry
-    case keel
-    case quaero
-    case tuneStudio = "tunestudio"
+    // Raw values identify cached tools and calls saved in conversations.
+    case laurel = "arthub"
+    case amber = "cellar"
+    case hollow = "container"
+    case river = "ferry"
+    case acorn = "keel"
+    case hazel = "quaero"
+    case willow = "tunestudio"
 
     var id: String { rawValue }
 
     var name: String {
         switch self {
-        case .arthub: "Laurel"
-        case .cellar: "Amber"
-        case .container: "Hollow"
-        case .ferry: "River"
-        case .keel: "Acorn"
-        case .quaero: "Hazel"
-        case .tuneStudio: "Willow"
+        case .laurel: "Laurel"
+        case .amber: "Amber"
+        case .hollow: "Hollow"
+        case .river: "River"
+        case .acorn: "Acorn"
+        case .hazel: "Hazel"
+        case .willow: "Willow"
         }
     }
 
     var summary: LocalizedStringResource {
         switch self {
-        case .arthub: "Browse and play the movies, TV shows, and music in your media library."
-        case .cellar: "Search the pages, databases, and notes in your knowledge base."
-        case .container: "Manage Linux containers, OCI images, networks, and volumes."
-        case .ferry: "Browse and transfer files across S3, SFTP, FTP, WebDAV, and SMB."
-        case .keel: "Browse and edit the keys in your Redis databases."
-        case .quaero: "Query and inspect MySQL, PostgreSQL, SQLite, Milvus, and Qdrant databases."
-        case .tuneStudio: "Put sung vocals on pitch and export the corrected audio."
+        case .laurel: "Browse and play the movies, TV shows, and music in your media library."
+        case .amber: "Search the pages, databases, and notes in your knowledge base."
+        case .hollow: "Manage Linux containers, OCI images, networks, and volumes."
+        case .river: "Browse and transfer files across S3, SFTP, FTP, WebDAV, and SMB."
+        case .acorn: "Browse and edit the keys in your Redis databases."
+        case .hazel: "Query and inspect MySQL, PostgreSQL, SQLite, Milvus, and Qdrant databases."
+        case .willow: "Put sung vocals on pitch and export the corrected audio."
         }
     }
 
@@ -47,60 +48,37 @@ nonisolated enum Connector: String, CaseIterable, Identifiable, Sendable {
     /// schema alone which requests the app's data answers without the user naming the app.
     var modelDescription: String {
         switch self {
-        case .arthub:
+        case .laurel:
             "Laurel is the user's media library on this Mac: the movies, TV shows, music, and videos they own. Use it when the user asks about their movies, shows, songs, or what is playing, even without naming Laurel."
-        case .cellar:
+        case .amber:
             "Amber is the user's notes and personal knowledge base: the pages, documents, and databases they wrote. Use it when the user asks about something they noted, saved, or wrote down, or what they know about a topic, even without naming Amber."
-        case .container:
+        case .hollow:
             "Hollow is the user's Linux container runtime on this Mac: the local containers, OCI images, networks, and volumes they run. Use it when the user asks about their containers, container logs, OCI images, networks, or volumes, even without naming Hollow."
-        case .ferry:
+        case .river:
             "River is the user's remote file and object storage client: the S3 buckets, SFTP, FTP, WebDAV, and SMB servers they connected. Use it when the user asks about remote files, S3 objects, presigned download links, or uploading and downloading files on those servers, even without naming River."
-        case .keel:
+        case .acorn:
             "Acorn is the user's Redis client: the keys and values in the Redis databases they connected. Use it when the user asks about their Redis data, even without naming Acorn."
-        case .quaero:
+        case .hazel:
             "Hazel is the user's database client: the MySQL, PostgreSQL, SQLite, Milvus, and Qdrant databases they connected. Use it when the user asks about database schemas, SQL queries, table rows, or vector collections, even without naming Hazel."
-        case .tuneStudio:
+        case .willow:
             "Willow is the user's vocal tuning app: it puts sung vocals on pitch and exports the corrected audio. Use it when the user wants a vocal recording tuned, even without naming Willow."
         }
     }
 
-    var bundleID: String {
-        switch self {
-        case .arthub: "com.zhanghongshen.Arthub"
-        case .cellar: "com.zhanghongshen.Cellar"
-        case .container: "com.zhanghongshen.Container"
-        case .ferry: "com.zhanghongshen.Ferry"
-        case .keel: "com.zhanghongshen.Keel"
-        case .quaero: "com.zhanghongshen.Quaero"
-        case .tuneStudio: "com.zhanghongshen.TuneStudio"
-        }
-    }
+    var bundleID: String { "com.zhanghongshen.\(name)" }
 
     /// Rendered from the app's AppIcon.icon by `.scripts/render-connector-icons.sh`.
     var iconName: String { "Connectors/\(name)" }
 
-    // Repository slugs are independent of the display names.
-    var repository: String {
-        switch self {
-        case .arthub: "Arthub"
-        case .cellar: "Cellar"
-        case .container: "Container"
-        case .ferry: "Ferry"
-        case .keel: "Keel"
-        case .quaero: "Quaero"
-        case .tuneStudio: "TuneStudio"
-        }
-    }
-
     var releasesURL: URL {
-        URL(string: "https://github.com/zhang-hongshen/\(repository)/releases/latest")!
+        URL(string: "https://github.com/zhang-hongshen/\(name)/releases/latest")!
     }
 
     /// Sandboxed apps write their Application Support files inside their container.
     private var isSandboxed: Bool {
         switch self {
-        case .arthub, .container: false
-        case .cellar, .ferry, .keel, .quaero, .tuneStudio: true
+        case .laurel, .hollow: false
+        case .amber, .river, .acorn, .hazel, .willow: true
         }
     }
 

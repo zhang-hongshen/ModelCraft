@@ -5,7 +5,7 @@
 //  Created by Hongshen on 13/3/26.
 //
 
-import ModelCraftKit
+import CedarKit
 
 enum ViewMode: String, CaseIterable, Identifiable {
     

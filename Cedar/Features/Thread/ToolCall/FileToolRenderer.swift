@@ -6,7 +6,7 @@
 //
 
 
-import ModelCraftKit
+import CedarKit
 import SwiftUI
 import MLXLMCommon
 

@@ -188,7 +188,7 @@ nonisolated enum CreationExporter {
         let hasAudio = audioMixResult != nil
         let videoOnlyURL = hasAudio
             ? FileManager.default.temporaryDirectory
-                .appending(path: "mc-video-\(UUID().uuidString).mp4")
+                .appending(path: "cedar-video-\(UUID().uuidString).mp4")
             : destinationURL
 
         defer {

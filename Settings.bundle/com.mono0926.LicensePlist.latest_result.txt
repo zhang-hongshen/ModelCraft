@@ -1,5 +1,7 @@
 name: Alamofire, nameSpecified: Alamofire, owner: Alamofire, version: 5.12.2, source: https://github.com/Alamofire/Alamofire
 
+name: CedarKit, nameSpecified: CedarKit, owner: zhang-hongshen, version: , source: https://github.com/zhang-hongshen/CedarKit
+
 name: equatable, nameSpecified: Equatable, owner: ordo-one, version: 1.4.1, source: https://github.com/ordo-one/equatable
 
 name: EventSource, nameSpecified: EventSource, owner: mattt, version: 1.5.1, source: https://github.com/mattt/EventSource
@@ -15,8 +17,6 @@ name: mlx-audio-swift, nameSpecified: MLXAudio, owner: Blaizzy, version: 0.1.7, 
 name: mlx-swift, nameSpecified: mlx-swift, owner: ml-explore, version: 0.32.3, source: https://github.com/ml-explore/mlx-swift
 
 name: mlx-swift-lm, nameSpecified: mlx-swift-lm, owner: ml-explore, version: 3.32.3, source: https://github.com/ml-explore/mlx-swift-lm
-
-name: ModelCraftKit, nameSpecified: ModelCraftKit, owner: zhang-hongshen, version: 0.2.2, source: https://github.com/zhang-hongshen/ModelCraftKit
 
 name: Runestone, nameSpecified: Runestone, owner: simonbs, version: 0.5.2, source: https://github.com/simonbs/Runestone
 
@@ -66,6 +66,8 @@ name: yyjson, nameSpecified: yyjson, owner: ibireme, version: 0.13.0, source: ht
 
 name: Alamofire, nameSpecified: Alamofire, owner: Alamofire, version: 5.12.2, source: https://github.com/Alamofire/Alamofire
 
+name: CedarKit, nameSpecified: CedarKit, owner: zhang-hongshen, version: , source: https://github.com/zhang-hongshen/CedarKit
+
 name: equatable, nameSpecified: Equatable, owner: ordo-one, version: 1.4.1, source: https://github.com/ordo-one/equatable
 
 name: EventSource, nameSpecified: EventSource, owner: mattt, version: 1.5.1, source: https://github.com/mattt/EventSource
@@ -81,8 +83,6 @@ name: mlx-audio-swift, nameSpecified: MLXAudio, owner: Blaizzy, version: 0.1.7, 
 name: mlx-swift, nameSpecified: mlx-swift, owner: ml-explore, version: 0.32.3, source: https://github.com/ml-explore/mlx-swift
 
 name: mlx-swift-lm, nameSpecified: mlx-swift-lm, owner: ml-explore, version: 3.32.3, source: https://github.com/ml-explore/mlx-swift-lm
-
-name: ModelCraftKit, nameSpecified: ModelCraftKit, owner: zhang-hongshen, version: 0.2.2, source: https://github.com/zhang-hongshen/ModelCraftKit
 
 name: Runestone, nameSpecified: Runestone, owner: simonbs, version: 0.5.2, source: https://github.com/simonbs/Runestone
 

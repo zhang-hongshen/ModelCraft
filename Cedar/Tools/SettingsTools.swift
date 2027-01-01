@@ -1,6 +1,6 @@
 import Foundation
 import MLXLMCommon
-import ModelCraftKit
+import CedarKit
 import UserNotifications
 
 nonisolated enum SettingsTools {
@@ -23,7 +23,7 @@ nonisolated enum SettingsTools {
             await MainActor.run { Self.settingsOutput() }
         },
         isReadOnly: true,
-        activity: .checkModelCraft,
+        activity: .checkCedar,
         icon: "gearshape",
         running: "Reading settings",
         completed: "Read settings",
@@ -102,7 +102,7 @@ nonisolated enum SettingsTools {
             return await MainActor.run { Self.settingsOutput() }
         },
         isReadOnly: false,
-        activity: .changeModelCraft,
+        activity: .changeCedar,
         icon: "gearshape",
         running: "Changing settings",
         completed: "Changed settings",
@@ -112,7 +112,7 @@ nonisolated enum SettingsTools {
     @MainActor
     private static func settingsOutput() -> SettingsOutput {
         let settings = UserSettings.shared
-        let permissionMode = UserDefaults.modelCraft.string(forKey: UserDefaults.toolPermissionMode)
+        let permissionMode = UserDefaults.cedar.string(forKey: UserDefaults.toolPermissionMode)
             .flatMap(ToolPermissionMode.init(rawValue:)) ?? UserDefaultSettings.toolPermissionMode
         return SettingsOutput(
             appearance: settings.appearance.rawValue,

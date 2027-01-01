@@ -1,6 +1,6 @@
 import Foundation
 import MLXLMCommon
-import ModelCraftKit
+import CedarKit
 
 nonisolated enum ModelTools {
     static func allTools(localModelStore: LocalModelStore) -> [HostTool] {
@@ -31,7 +31,7 @@ nonisolated enum ModelTools {
                 }
             },
             isReadOnly: true,
-            activity: .checkModelCraft,
+            activity: .checkCedar,
             icon: "cube.box",
             running: "Listing local models",
             completed: "Listed local models",
@@ -75,7 +75,7 @@ nonisolated enum ModelTools {
                 }
             },
             isReadOnly: false,
-            activity: .changeModelCraft,
+            activity: .changeCedar,
             icon: "cube.box",
             running: "Switching model",
             completed: "Switched model",

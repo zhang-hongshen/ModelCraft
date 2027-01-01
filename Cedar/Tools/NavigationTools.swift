@@ -1,6 +1,6 @@
 import Foundation
 import MLXLMCommon
-@preconcurrency import ModelCraftKit
+@preconcurrency import CedarKit
 
 nonisolated enum NavigationTools {
     static let allTools: [HostTool] = [
@@ -16,13 +16,13 @@ nonisolated enum NavigationTools {
             parameters: [.required("thread_id", type: .string, description: "Chat identifier from list_thread or create_thread.")]
         ) { input in
             try await MainActor.run {
-                let thread = try ModelCraftTool.thread(id: input.thread_id)
+                let thread = try CedarTool.thread(id: input.thread_id)
                 GlobalStore.shared.currentTab = .thread(thread)
                 return ThreadOutput(thread)
             }
         },
         isReadOnly: false,
-        activity: .changeModelCraft,
+        activity: .changeCedar,
         icon: "bubble.left.and.bubble.right",
         running: "Opening a chat",
         completed: "Opened a chat",
@@ -41,7 +41,7 @@ nonisolated enum NavigationTools {
             try await MainActor.run {
                 switch input.page {
                 case .newThread:
-                    GlobalStore.shared.startNewThread(in: try input.projectID.map(ModelCraftTool.project(id:)))
+                    GlobalStore.shared.startNewThread(in: try input.projectID.map(CedarTool.project(id:)))
                 case .modelStore:
                     GlobalStore.shared.currentTab = .modelStore
                 case .downloadedModels:
@@ -55,7 +55,7 @@ nonisolated enum NavigationTools {
             }
         },
         isReadOnly: true,
-        activity: .changeModelCraft,
+        activity: .changeCedar,
         icon: "sidebar.left",
         running: "Opening a page",
         completed: "Opened a page",
@@ -91,7 +91,7 @@ nonisolated enum NavigationTools {
             }
         },
         isReadOnly: true,
-        activity: .changeModelCraft,
+        activity: .changeCedar,
         icon: "doc.text.magnifyingglass",
         running: "Opening file preview",
         completed: "Opened file preview",

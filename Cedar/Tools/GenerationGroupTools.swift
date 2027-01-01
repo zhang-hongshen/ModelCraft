@@ -1,6 +1,6 @@
 import Foundation
 import MLXLMCommon
-import ModelCraftKit
+import CedarKit
 import SwiftData
 
 nonisolated enum GenerationGroupTools {
@@ -78,7 +78,7 @@ nonisolated enum GenerationGroupTools {
     ) async throws -> GenerationGroupOutput {
         try Task.checkCancellation()
         guard let messageID,
-              let message: ModelCraftKit.Message = ModelContainer.shared.mainContext.registeredModel(for: messageID),
+              let message: CedarKit.Message = ModelContainer.shared.mainContext.registeredModel(for: messageID),
               !message.isDeleted else { throw CancellationError() }
         let group = try GenerationGroup(name: input.name ?? "", requests: input.items)
         try message.saveGenerationGroup(group)

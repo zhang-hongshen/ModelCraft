@@ -1,6 +1,6 @@
 import Foundation
 import MLXLMCommon
-import ModelCraftKit
+import CedarKit
 import SwiftData
 
 nonisolated enum ScheduleTools {

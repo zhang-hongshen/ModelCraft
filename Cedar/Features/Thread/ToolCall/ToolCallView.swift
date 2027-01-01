@@ -5,7 +5,7 @@
 //  Created by Hongshen on 9/3/26.
 //
 
-import ModelCraftKit
+import CedarKit
 import SwiftUI
 import MLXLMCommon
 
@@ -16,7 +16,7 @@ struct ToolCallView: View {
     let status: ToolCallStatus
     let imageProgress: StableDiffusionProgress?
     let videoProgress: LTXVideoProgress?
-    let message: ModelCraftKit.Message?
+    let message: CedarKit.Message?
 
     init(
         toolCall: ToolCall,
@@ -24,7 +24,7 @@ struct ToolCallView: View {
         status: ToolCallStatus,
         imageProgress: StableDiffusionProgress? = nil,
         videoProgress: LTXVideoProgress? = nil,
-        message: ModelCraftKit.Message? = nil
+        message: CedarKit.Message? = nil
     ) {
         self.toolCall = toolCall
         self.result = result
@@ -116,7 +116,7 @@ private struct CreationToolRenderer: View {
     let toolCall: ToolCall
     let result: CallToolResult?
     let status: ToolCallStatus
-    let message: ModelCraftKit.Message?
+    let message: CedarKit.Message?
 
     @Environment(CreationStore.self) private var creationStore
 

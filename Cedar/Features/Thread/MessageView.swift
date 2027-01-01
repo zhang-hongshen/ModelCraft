@@ -5,7 +5,7 @@
 //  Created by Hongshen on 26/3/24.
 //
 
-import ModelCraftKit
+import CedarKit
 import SwiftUI
 
 import SwiftStreamingMarkdown
@@ -114,7 +114,7 @@ extension MessageView {
     
     @ViewBuilder
     func UserMessageContentView(_ message: Message) -> some View {
-        MarkdownView(text: message.content, config: .modelCraft)
+        MarkdownView(text: message.content, config: .cedar)
             .multilineTextAlignment(.leading)
     }
     
@@ -243,7 +243,7 @@ private struct AssistantContentView: View {
                     MarkdownView(
                         text: text,
                         config: message.status == .generating && !reduceMotion
-                            ? .modelCraftStreaming : .modelCraft)
+                            ? .cedarStreaming : .cedar)
                         .multilineTextAlignment(.leading)
                 case .ui(_, let source?):
                     GenerativeUIView(

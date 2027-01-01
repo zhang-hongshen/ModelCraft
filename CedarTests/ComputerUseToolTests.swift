@@ -5,12 +5,12 @@
 //  Created by Hongshen on 13/6/26.
 //
 
-@testable import ModelCraftKit
+@testable import CedarKit
 import ApplicationServices
 import CoreGraphics
 import Foundation
 import Testing
-@testable import ModelCraft
+@testable import Cedar
 
 struct ComputerUseToolTests {
 

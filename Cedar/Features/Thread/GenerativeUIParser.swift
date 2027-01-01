@@ -5,7 +5,7 @@
 //  Created by Hongshen on 10/10/26.
 //
 
-import ModelCraftKit
+import CedarKit
 import Foundation
 
 /// A run of assistant content: leading model reasoning, Markdown text, or a `ui` block.

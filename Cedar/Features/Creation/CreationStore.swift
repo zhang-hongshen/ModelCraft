@@ -8,8 +8,8 @@ import AVFoundation
 import CryptoKit
 import Foundation
 import ImageIO
-import ModelCraftKit
-import class ModelCraftKit.Thread
+import CedarKit
+import class CedarKit.Thread
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -548,7 +548,7 @@ final class CreationStore {
         persistAssetsIndex()
     }
 
-    // MARK: - Automatic Ingestion from ModelCraftKit Media Tools & Generation Groups
+    // MARK: - Automatic Ingestion from CedarKit Media Tools & Generation Groups
 
     @discardableResult
     func ingestCompletedToolMessage(

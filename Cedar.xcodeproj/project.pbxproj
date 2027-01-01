@@ -65,8 +65,8 @@
 		70C22FD12BAF2C35002754C7 /* RoundedRectangle+.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70C22FD02BAF2C35002754C7 /* RoundedRectangle+.swift */; };
 		70C22FD72BAFD1B6002754C7 /* NSImage+.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70C22FD62BAFD1B6002754C7 /* NSImage+.swift */; };
 		70CA101030CA101000000010 /* HuggingFace in Frameworks */ = {isa = PBXBuildFile; productRef = 70CA100230CA100200000002 /* HuggingFace */; };
-		70CC000130CC000100000001 /* ModelCraftKit in Frameworks */ = {isa = PBXBuildFile; productRef = 70CC000230CC000200000002 /* ModelCraftKit */; };
-		70CC000430CC000400000004 /* ModelCraftKit in Frameworks */ = {isa = PBXBuildFile; productRef = 70CC000530CC000500000005 /* ModelCraftKit */; };
+		70CC000130CC000100000001 /* CedarKit in Frameworks */ = {isa = PBXBuildFile; productRef = 70CC000230CC000200000002 /* CedarKit */; };
+		70CC000430CC000400000004 /* CedarKit in Frameworks */ = {isa = PBXBuildFile; productRef = 70CC000530CC000500000005 /* CedarKit */; };
 		70CC000830CC000800000008 /* MLX in Frameworks */ = {isa = PBXBuildFile; productRef = 70CC000730CC000700000007 /* MLX */; };
 		70CE4D292BB83BF500E1DEE2 /* Pasteboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70CE4D282BB83BF500E1DEE2 /* Pasteboard.swift */; };
 		70CE4D332BB9522F00E1DEE2 /* ProjectEdition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70CE4D322BB9522F00E1DEE2 /* ProjectEdition.swift */; };
@@ -157,7 +157,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		70CC000930CC000900000009 /* ModelCraftKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = ModelCraftKit; path = .swiftpm/ModelCraftKit; sourceTree = "<group>"; };
+		70CC000930CC000900000009 /* CedarKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = CedarKit; path = ../CedarKit; sourceTree = "<group>"; };
 		0439C5010000000000000001 /* GenerationGroupEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerationGroupEditor.swift; sourceTree = "<group>"; };
 		0439C5010000000000000002 /* GenerationGroupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerationGroupView.swift; sourceTree = "<group>"; };
 		05E31209DECEB97D3CC5B903 /* NotificationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsView.swift; sourceTree = "<group>"; };
@@ -268,7 +268,7 @@
 			files = (
 				7A0201010000000000000001 /* Sparkle in Frameworks */,
 				70CC000830CC000800000008 /* MLX in Frameworks */,
-				70CC000130CC000100000001 /* ModelCraftKit in Frameworks */,
+				70CC000130CC000100000001 /* CedarKit in Frameworks */,
 				70C0DE4030C4A00100C0DE40 /* SwiftParser in Frameworks */,
 				70C0DE4130C4A00100C0DE41 /* SwiftSyntax in Frameworks */,
 				70A2B0022FFF100000000001 /* SwiftStreamingMarkdown in Frameworks */,
@@ -283,7 +283,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				70CC000430CC000400000004 /* ModelCraftKit in Frameworks */,
+				70CC000430CC000400000004 /* CedarKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -399,7 +399,7 @@
 			isa = PBXGroup;
 			children = (
 				70CE60662BAD2D4500A2D0B0 /* Cedar */,
-				70CC000930CC000900000009 /* ModelCraftKit */,
+				70CC000930CC000900000009 /* CedarKit */,
 				70CE607A2BAD2D4700A2D0B0 /* CedarTests */,
 				70CE60842BAD2D4700A2D0B0 /* CedarUITests */,
 				70CE60652BAD2D4500A2D0B0 /* Products */,
@@ -635,7 +635,7 @@
 			packageProductDependencies = (
 				7A0201010000000000000003 /* Sparkle */,
 				70CC000730CC000700000007 /* MLX */,
-				70CC000230CC000200000002 /* ModelCraftKit */,
+				70CC000230CC000200000002 /* CedarKit */,
 				70C0DE2030C4A00100C0DE20 /* SwiftParser */,
 				70C0DE2130C4A00100C0DE21 /* SwiftSyntax */,
 				70A2B0012FFF100000000001 /* SwiftStreamingMarkdown */,
@@ -663,7 +663,7 @@
 			);
 			name = CedarTests;
 			packageProductDependencies = (
-				70CC000530CC000500000005 /* ModelCraftKit */,
+				70CC000530CC000500000005 /* CedarKit */,
 			);
 			productName = CedarTests;
 			productReference = 70CE60772BAD2D4700A2D0B0 /* CedarTests.xctest */;
@@ -723,7 +723,7 @@
 			packageReferences = (
 				7A0201010000000000000002 /* XCRemoteSwiftPackageReference "Sparkle" */,
 				70CC000630CC000600000006 /* XCRemoteSwiftPackageReference "mlx-swift" */,
-				70CC000330CC000300000003 /* XCRemoteSwiftPackageReference "ModelCraftKit" */,
+				70CC000330CC000300000003 /* XCRemoteSwiftPackageReference "CedarKit" */,
 				70C0DE1030C4A00100C0DE10 /* XCRemoteSwiftPackageReference "swift-syntax" */,
 				70A2B0002FFF100000000001 /* XCRemoteSwiftPackageReference "SwiftStreamingMarkdown" */,
 				7021D75E2F84B59F00A2F684 /* XCRemoteSwiftPackageReference "mlx-swift-lm" */,
@@ -1079,8 +1079,8 @@
 					"-weak_framework",
 					FoundationModels,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.zhanghongshen.ModelCraft;
-				PRODUCT_MODULE_NAME = ModelCraft;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhanghongshen.Cedar;
+				PRODUCT_MODULE_NAME = Cedar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = auto;
@@ -1122,8 +1122,8 @@
 					"-weak_framework",
 					FoundationModels,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.zhanghongshen.ModelCraft;
-				PRODUCT_MODULE_NAME = ModelCraft;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhanghongshen.Cedar;
+				PRODUCT_MODULE_NAME = Cedar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = macosx;
@@ -1144,7 +1144,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zhanghongshen.ModelCraftTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhanghongshen.CedarTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = macosx;
@@ -1166,7 +1166,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zhanghongshen.ModelCraftTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhanghongshen.CedarTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = macosx;
@@ -1187,7 +1187,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zhanghongshen.ModelCraftUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhanghongshen.CedarUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = macosx;
@@ -1208,7 +1208,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zhanghongshen.ModelCraftUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhanghongshen.CedarUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = macosx;
@@ -1312,12 +1312,12 @@
 			traits = (
 			);
 		};
-		70CC000330CC000300000003 /* XCRemoteSwiftPackageReference "ModelCraftKit" */ = {
+		70CC000330CC000300000003 /* XCRemoteSwiftPackageReference "CedarKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/zhang-hongshen/ModelCraftKit.git";
+			repositoryURL = "https://github.com/zhang-hongshen/CedarKit.git";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.3.1;
+				kind = revision;
+				revision = "654144c0f9aebad6c10808026c2af61988a375e9";
 			};
 		};
 		70CC000630CC000600000006 /* XCRemoteSwiftPackageReference "mlx-swift" */ = {
@@ -1374,15 +1374,15 @@
 			package = 70CA100030CA100000000000 /* XCRemoteSwiftPackageReference "swift-huggingface" */;
 			productName = HuggingFace;
 		};
-		70CC000230CC000200000002 /* ModelCraftKit */ = {
+		70CC000230CC000200000002 /* CedarKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 70CC000330CC000300000003 /* XCRemoteSwiftPackageReference "ModelCraftKit" */;
-			productName = ModelCraftKit;
+			package = 70CC000330CC000300000003 /* XCRemoteSwiftPackageReference "CedarKit" */;
+			productName = CedarKit;
 		};
-		70CC000530CC000500000005 /* ModelCraftKit */ = {
+		70CC000530CC000500000005 /* CedarKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 70CC000330CC000300000003 /* XCRemoteSwiftPackageReference "ModelCraftKit" */;
-			productName = ModelCraftKit;
+			package = 70CC000330CC000300000003 /* XCRemoteSwiftPackageReference "CedarKit" */;
+			productName = CedarKit;
 		};
 		70CC000730CC000700000007 /* MLX */ = {
 			isa = XCSwiftPackageProductDependency;

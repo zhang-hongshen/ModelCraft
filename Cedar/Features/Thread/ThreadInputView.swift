@@ -5,7 +5,7 @@
 //  Created by Hongshen on 10/11/25.
 //
 
-import ModelCraftKit
+import CedarKit
 import SwiftUI
 import AppKit
 import PhotosUI
@@ -143,7 +143,7 @@ extension ThreadInputView {
                         .allowsHitTesting(false)
                 }
 
-                ModelCraftTextEditor(
+                CedarTextEditor(
                     text: $userInput.content,
                     tokens: skillNames.map { "/\($0)" },
                     tokenSystemImage: "cube",
@@ -192,7 +192,7 @@ extension ThreadInputView {
 /// A plain-text editor that renders each occurrence of `tokens` in the accent color with
 /// a leading icon. The icons are display-only; `text` and `selectionLocation` never
 /// include them.
-private struct ModelCraftTextEditor: NSViewRepresentable {
+private struct CedarTextEditor: NSViewRepresentable {
 
     /// Matches the body font of sent messages. The text view's own `font` reflects its
     /// first character, so it is never read back as the source of truth.
@@ -297,13 +297,13 @@ private struct ModelCraftTextEditor: NSViewRepresentable {
 
     final class Coordinator: NSObject, NSTextViewDelegate {
 
-        var parent: ModelCraftTextEditor
+        var parent: CedarTextEditor
         var restoreFocus = false
         private var isRendering = false
         private var renderedTokens: [String] = []
         private var tokenRegex: NSRegularExpression?
 
-        init(parent: ModelCraftTextEditor) {
+        init(parent: CedarTextEditor) {
             self.parent = parent
         }
 
@@ -478,7 +478,7 @@ private struct ModelCraftTextEditor: NSViewRepresentable {
         }
 
         private static let textAttributes: [NSAttributedString.Key: Any] = [
-            .font: ModelCraftTextEditor.font,
+            .font: CedarTextEditor.font,
             .foregroundColor: NSColor.labelColor,
         ]
 
@@ -545,7 +545,7 @@ private struct ModelCraftTextEditor: NSViewRepresentable {
 
 private extension NSAttributedString.Key {
     static let tokenIcon = NSAttributedString.Key(
-        "ModelCraftTextEditorTokenIcon")
+        "CedarTextEditorTokenIcon")
 }
 
 #if DEBUG

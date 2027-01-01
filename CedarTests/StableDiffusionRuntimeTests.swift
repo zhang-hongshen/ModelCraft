@@ -5,10 +5,10 @@
 //  Created by Hongshen on 31/8/26.
 //
 
-@testable import ModelCraftKit
+@testable import CedarKit
 import Foundation
 import Testing
-@testable import ModelCraft
+@testable import Cedar
 
 private nonisolated final class LockedCounter: @unchecked Sendable {
     private let lock = NSLock()

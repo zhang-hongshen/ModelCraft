@@ -2,33 +2,33 @@
 
 <p align="center"><img src="logo.png" alt="Cedar" width="160" /></p>
 
-Local-first AI assistant for macOS with local models, agent tools, projects, Quick Entry, and memory.
+Cedar is a personal agent that uses local models to plan and carry out work across your apps.
 
-![Cedar chat](Screenshots/chat.png)
+![Cedar’s Model Store showing local vision models](Screenshots/model-store.png)
 
 ## Features
 
-- Chat with local text, vision, and voice models—completely private and offline.
-- Automate files, terminal commands, connected apps, and screen workflows with built-in agent tools.
-- Organize conversations, reference files, and persistent memory inside projects.
-- Summon Quick Entry anywhere to act on selected text, files, web pages, or screenshots.
-- Schedule recurring tasks and generate images, audio, and video locally.
+- Ask about selected text, Finder files, or the current web page with Quick Entry.
+- Keep conversations, reference files, and notes together in a project.
+- Schedule recurring tasks across your files and connected apps.
+- Generate images, audio, and video locally on your Mac.
+- Share downloaded models and skills with [Cedar CLI](https://github.com/zhang-hongshen/cedar-cli).
 
 ## Requirements
 
-- macOS 15 or later on Apple silicon.
+macOS 15 or later on a Mac with Apple silicon.
 
 ## Installation
 
 1. **Install via curl**
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/zhang-hongshen/ModelCraft/main/install.sh | sh
+   curl -fsSL https://raw.githubusercontent.com/zhang-hongshen/Cedar/main/install.sh | sh
    ```
 
 2. **Download from GitHub Releases**
 
-   Download the DMG from [GitHub Releases](https://github.com/zhang-hongshen/ModelCraft/releases), open it, and move Cedar to Applications. For an ad-hoc signed build, macOS may require approval in System Settings → Privacy & Security.
+   Download the DMG from [GitHub Releases](https://github.com/zhang-hongshen/Cedar/releases), open it, and drag Cedar to Applications.
 
 ## License
 

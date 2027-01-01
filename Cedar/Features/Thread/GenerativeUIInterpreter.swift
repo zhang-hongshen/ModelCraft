@@ -5,7 +5,7 @@
 //  Created by Hongshen on 10/15/26.
 //
 
-import ModelCraftKit
+import CedarKit
 import SwiftUI
 import SwiftParser
 import SwiftSyntax

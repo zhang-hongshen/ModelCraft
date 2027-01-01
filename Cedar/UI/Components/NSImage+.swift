@@ -5,7 +5,7 @@
 //  Created by Hongshen on 24/3/24.
 //
 
-import ModelCraftKit
+import CedarKit
 import AppKit
 
 extension NSImage {

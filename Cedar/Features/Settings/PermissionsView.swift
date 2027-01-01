@@ -3,7 +3,7 @@
 //  Cedar
 //
 
-import ModelCraftKit
+import CedarKit
 import ApplicationServices
 import CoreGraphics
 import EventKit

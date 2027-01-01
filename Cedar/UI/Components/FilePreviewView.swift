@@ -5,7 +5,7 @@
 //  Created by Hongshen on 9/3/26.
 //
 
-import ModelCraftKit
+import CedarKit
 import SwiftUI
 import QuickLook
 import PDFKit
@@ -13,7 +13,7 @@ import UniformTypeIdentifiers
 
 enum FilePreviewLink {
 
-    private static let scheme = "modelcraft-file-preview"
+    private static let scheme = "cedar-file-preview"
 
     static func url(for path: String) -> URL? {
         var components = URLComponents()

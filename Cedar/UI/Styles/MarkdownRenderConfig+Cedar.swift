@@ -10,17 +10,17 @@
 //  Cedar
 //
 
-import ModelCraftKit
+import CedarKit
 import AppKit
 import SwiftUI
 import SwiftStreamingMarkdown
 
 extension MarkdownRenderConfig {
 
-    static let modelCraft = makeModelCraft(animateText: false)
-    static let modelCraftStreaming = makeModelCraft(animateText: true)
+    static let cedar = makeCedar(animateText: false)
+    static let cedarStreaming = makeCedar(animateText: true)
 
-    private static func makeModelCraft(animateText: Bool) -> MarkdownRenderConfig {
+    private static func makeCedar(animateText: Bool) -> MarkdownRenderConfig {
         let base = MarkdownRenderConfig.default
         let bodyFonts = textFonts(for: .body)
         let calloutFonts = textFonts(for: .callout)

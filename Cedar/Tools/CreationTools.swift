@@ -6,7 +6,7 @@
 import Foundation
 import ImageIO
 import MLXLMCommon
-@preconcurrency import ModelCraftKit
+@preconcurrency import CedarKit
 import SwiftData
 import UniformTypeIdentifiers
 
@@ -41,7 +41,7 @@ nonisolated enum CreationTools {
             name: "list_creations",
             schema: { schema },
             isReadOnly: true,
-            activity: .checkModelCraft,
+            activity: .checkCedar,
             icon: "square.stack.3d.up",
             running: "Listing creation projects",
             completed: "Listed creation projects",
@@ -284,7 +284,7 @@ nonisolated enum CreationTools {
             }
         },
         isReadOnly: true,
-        activity: .checkModelCraft,
+        activity: .checkCedar,
         icon: "doc.text.magnifyingglass",
         running: "Reading creation project",
         completed: "Read creation project",
@@ -349,7 +349,7 @@ nonisolated enum CreationTools {
             }
         },
         isReadOnly: false,
-        activity: .changeModelCraft,
+        activity: .changeCedar,
         icon: "slider.horizontal.3",
         running: "Editing creation project",
         completed: "Updated creation project",
@@ -431,7 +431,7 @@ nonisolated enum CreationTools {
             name: "manage_creation_assets",
             schema: { schema },
             isReadOnly: false,
-            activity: .changeModelCraft,
+            activity: .changeCedar,
             icon: "photo.on.rectangle",
             running: "Managing creation assets",
             completed: "Updated creation assets",
@@ -520,7 +520,7 @@ nonisolated enum CreationTools {
             name: "render_creation_preview",
             schema: { schema },
             isReadOnly: true,
-            activity: .checkModelCraft,
+            activity: .checkCedar,
             icon: "eye",
             running: "Rendering creation preview",
             completed: "Rendered creation preview",
@@ -548,7 +548,7 @@ nonisolated enum CreationTools {
             }
 
             let previewDir = FileManager.default.temporaryDirectory
-                .appending(path: "ModelCraftCreationPreviews", directoryHint: .isDirectory)
+                .appending(path: "CedarCreationPreviews", directoryHint: .isDirectory)
             try FileManager.default.createDirectory(at: previewDir, withIntermediateDirectories: true)
             let previewURL = previewDir.appending(path: "\(project.id.uuidString)-v\(project.revision)-\(UUID().uuidString).png")
             guard let dest = CGImageDestinationCreateWithURL(previewURL as CFURL, UTType.png.identifier as CFString, 1, nil) else {
@@ -622,7 +622,7 @@ nonisolated enum CreationTools {
             }
         },
         isReadOnly: false,
-        activity: .changeModelCraft,
+        activity: .changeCedar,
         icon: "clock.arrow.circlepath",
         running: "Managing creation versions",
         completed: "Updated creation versions",
@@ -727,7 +727,7 @@ nonisolated enum CreationTools {
         var threadUUID: UUID?
         var workspaceUUID: UUID?
         if let mid = toolMessageID,
-           let message: ModelCraftKit.Message = modelContext.registeredModel(for: mid) {
+           let message: CedarKit.Message = modelContext.registeredModel(for: mid) {
             messageUUID = message.id
             threadUUID = message.thread?.id
             workspaceUUID = message.thread?.project?.id
