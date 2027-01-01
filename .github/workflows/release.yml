@@ -9,11 +9,10 @@ permissions:
   contents: write
 
 env:
-  RELEASE_REPOSITORY: ${{ vars.RELEASE_REPOSITORY || github.repository }}
   SOURCE_REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
-  APP_NAME: ModelCraft
-  SCHEME: ModelCraft
-  PROJECT: ModelCraft.xcodeproj
+  APP_NAME: Cedar
+  SCHEME: Cedar
+  PROJECT: Cedar.xcodeproj
 
 defaults:
   run:
@@ -89,32 +88,19 @@ jobs:
         env:
           PUBLIC_KEY: ${{ vars.SPARKLE_PUBLIC_KEY }}
           HAS_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY != '' }}
-          HAS_RELEASE_TOKEN: ${{ secrets.RELEASE_REPOSITORY_TOKEN != '' }}
           CUSTOM_FEED_URL: ${{ vars.SPARKLE_FEED_URL }}
         run: |
-          if [[ ! "$RELEASE_REPOSITORY" =~ ^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$ ]]; then
-            echo "::error::RELEASE_REPOSITORY must be a GitHub owner/repository"
-            exit 1
-          fi
-          if [[ "$RELEASE_REPOSITORY" != "$GITHUB_REPOSITORY" && "$HAS_RELEASE_TOKEN" != true ]]; then
-            echo "::error::Set RELEASE_REPOSITORY_TOKEN to publish to the separate release repository"
-            exit 1
-          fi
-          if [[ -z "$PUBLIC_KEY" && "$HAS_PRIVATE_KEY" != true ]]; then
-            exit 0
-          fi
           if [[ ! "$PUBLIC_KEY" =~ ^[A-Za-z0-9+/]{43}=$ || "$HAS_PRIVATE_KEY" != true ]]; then
             echo "::error::Configure the matching SPARKLE_PUBLIC_KEY variable and SPARKLE_PRIVATE_KEY secret"
             exit 1
           fi
-          if [[ "$SOURCE_REPOSITORY_PRIVATE" == true && "$RELEASE_REPOSITORY" == "$GITHUB_REPOSITORY" ]]; then
-            echo "::error::Set RELEASE_REPOSITORY to a separate public repository for automatic updates"
-            exit 1
-          fi
-          RELEASES_URL="https://github.com/$RELEASE_REPOSITORY/releases"
-          FEED_URL="${CUSTOM_FEED_URL:-$RELEASES_URL/latest/download/appcast.xml}"
+          RELEASES_URL="https://github.com/$GITHUB_REPOSITORY/releases"
           DOWNLOAD_BASE="$RELEASES_URL/download"
-          if [[ ! "$FEED_URL" =~ ^https://[^/@[:space:]]+(/[^[:space:]]*)?$ || "$FEED_URL" == *[?#]* ]]; then
+          FEED_URL="${CUSTOM_FEED_URL:-$RELEASES_URL/latest/download/appcast.xml}"
+          if [[ "$SOURCE_REPOSITORY_PRIVATE" == true && -z "$CUSTOM_FEED_URL" ]]; then
+            # Sign the feed, but keep the updater idle when downloads require GitHub authentication.
+            FEED_URL=""
+          elif [[ ! "$FEED_URL" =~ ^https://[^/@[:space:]]+(/[^[:space:]]*)?$ || "$FEED_URL" == *[?#]* ]]; then
             echo "::error::SPARKLE_FEED_URL must be an HTTPS URL"
             exit 1
           fi
@@ -207,7 +193,7 @@ jobs:
           hdiutil create -volname "$APP_NAME" -srcfolder dmg -ov -format UDZO "${APP_NAME}_${VERSION}.dmg"
 
       - name: Generate signed update feed
-        if: env.SPARKLE_FEED_URL != '' && !contains(env.VERSION, '-')
+        if: env.SPARKLE_PUBLIC_KEY != '' && !contains(env.VERSION, '-')
         env:
           PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
         run: |
@@ -217,7 +203,9 @@ jobs:
           test "$(plutil -extract CFBundleShortVersionString raw -o - "$PLIST")" = "$VERSION"
           test "$(plutil -extract CFBundleVersion raw -o - "$PLIST")" = "$GITHUB_RUN_NUMBER"
           test "$(plutil -extract SUPublicEDKey raw -o - "$PLIST")" = "$SPARKLE_PUBLIC_KEY"
-          test "$(plutil -extract SUFeedURL raw -o - "$PLIST")" = "$SPARKLE_FEED_URL"
+          if [[ -n "$SPARKLE_FEED_URL" ]]; then
+            test "$(plutil -extract SUFeedURL raw -o - "$PLIST")" = "$SPARKLE_FEED_URL"
+          fi
           test -d "$APP_PATH/Contents/Frameworks/Sparkle.framework"
 
           TOOLS="$RUNNER_TEMP/sparkle"
@@ -258,7 +246,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      RELEASE_REPOSITORY_TOKEN: ${{ secrets.RELEASE_REPOSITORY_TOKEN }}
       TAG: ${{ needs.prepare.outputs.tag }}
       VERSION: ${{ needs.prepare.outputs.version }}
     steps:
@@ -278,18 +265,5 @@ jobs:
           flags=()
           [[ ! -f appcast.xml ]] || assets+=(appcast.xml)
           [[ "$VERSION" != *-* ]] || flags+=(--prerelease)
-          if [[ "$RELEASE_REPOSITORY" == "$GITHUB_REPOSITORY" ]]; then
-            flags+=(--verify-tag)
-          else
-            if [[ -z "$RELEASE_REPOSITORY_TOKEN" ]]; then
-              echo "::error::Set RELEASE_REPOSITORY_TOKEN to publish to the separate release repository"
-              exit 1
-            fi
-            export GH_TOKEN="$RELEASE_REPOSITORY_TOKEN"
-            if [[ "$(gh repo view "$RELEASE_REPOSITORY" --json visibility --jq .visibility)" != PUBLIC ]]; then
-              echo "::error::The release repository must be public and accessible to the release token"
-              exit 1
-            fi
-            # GitHub creates the tag from the release repository's default branch.
-          fi
-          gh release create --repo "$RELEASE_REPOSITORY" "$TAG" "${assets[@]}" "${flags[@]}" --title "$VERSION" --notes-file notes.md
+          flags+=(--verify-tag)
+          gh release create --repo "$GITHUB_REPOSITORY" "$TAG" "${assets[@]}" "${flags[@]}" --title "$VERSION" --notes-file notes.md

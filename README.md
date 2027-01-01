@@ -1,10 +1,10 @@
-# ModelCraft
+# Cedar
 
-<p align="center"><img src="logo.png" alt="ModelCraft" width="160" /></p>
+<p align="center"><img src="logo.png" alt="Cedar" width="160" /></p>
 
 Local-first AI assistant for macOS with local models, agent tools, projects, Quick Entry, and memory.
 
-![ModelCraft chat](Screenshots/chat.png)
+![Cedar chat](Screenshots/chat.png)
 
 ## Features
 
@@ -28,7 +28,7 @@ Local-first AI assistant for macOS with local models, agent tools, projects, Qui
 
 2. **Download from GitHub Releases**
 
-   Download the DMG from [GitHub Releases](https://github.com/zhang-hongshen/ModelCraft/releases), open it, and move ModelCraft to Applications. For an ad-hoc signed build, macOS may require approval in System Settings → Privacy & Security.
+   Download the DMG from [GitHub Releases](https://github.com/zhang-hongshen/ModelCraft/releases), open it, and move Cedar to Applications. For an ad-hoc signed build, macOS may require approval in System Settings → Privacy & Security.
 
 ## License
 
