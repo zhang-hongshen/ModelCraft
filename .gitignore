@@ -26,6 +26,7 @@ CLAUDE.md
 /.Patches/
 /.Design/
 /.design/
+/*-KVCache.patch
 xcuserdata/
 
 # Repository overview

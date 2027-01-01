@@ -1,0 +1,48 @@
+{
+  "fill-specializations": [
+    { "value": { "linear-gradient": ["srgb:0.977,1.000,0.974,1", "srgb:0.791,0.913,0.870,1"] } },
+    { "appearance": "dark", "value": { "linear-gradient": ["srgb:0.084,0.192,0.167,1", "srgb:0.018,0.072,0.070,1"] } }
+  ],
+  "groups": [
+    {
+      "name": "Crown",
+      "layers": [{
+        "name": "Crown", "image-name": "Crown.svg", "glass": true,
+        "fill-specializations": [
+          { "value": { "linear-gradient": ["srgb:0.596,0.910,0.454,1","srgb:0.045,0.718,0.455,1"] } },
+          { "appearance": "dark", "value": { "linear-gradient": ["srgb:0.700,1.000,0.578,1","srgb:0.106,0.852,0.596,1"] } },
+          { "appearance": "tinted", "value": { "solid": "extended-gray:1,1" } }
+        ]
+      }],
+      "shadow": { "kind": "layer-color", "opacity": 0.32 },
+      "specular": true, "translucency": { "enabled": true, "value": 0.08 }
+    },
+    {
+      "name": "Boughs",
+      "layers": [{
+        "name": "Boughs", "image-name": "Boughs.svg", "glass": true,
+        "fill-specializations": [
+          { "value": { "linear-gradient": ["srgb:0.083,0.767,0.589,1","srgb:0.006,0.540,0.424,1"] } },
+          { "appearance": "dark", "value": { "linear-gradient": ["srgb:0.240,0.944,0.734,1","srgb:0.037,0.705,0.529,1"] } },
+          { "appearance": "tinted", "value": { "solid": "extended-gray:0.75,1" } }
+        ]
+      }],
+      "shadow": { "kind": "neutral", "opacity": 0.26 },
+      "specular": true, "translucency": { "enabled": true, "value": 0.12 }
+    },
+    {
+      "name": "Root",
+      "layers": [{
+        "name": "Root", "image-name": "Root.svg", "glass": true,
+        "fill-specializations": [
+          { "value": { "linear-gradient": ["srgb:0.006,0.580,0.457,1","srgb:0.016,0.274,0.263,1"] } },
+          { "appearance": "dark", "value": { "linear-gradient": ["srgb:0.088,0.777,0.609,1","srgb:0.030,0.470,0.429,1"] } },
+          { "appearance": "tinted", "value": { "solid": "extended-gray:0.46,1" } }
+        ]
+      }],
+      "shadow": { "kind": "neutral", "opacity": 0.28 },
+      "specular": true, "translucency": { "enabled": true, "value": 0.06 }
+    }
+  ],
+  "supported-platforms": { "squares": ["macOS"] }
+}

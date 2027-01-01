@@ -2,7 +2,7 @@
 set -eu
 
 REPO="zhang-hongshen/ModelCraft"
-APP_NAME="ModelCraft"
+APP_NAME="Cedar"
 DMG_SEP="_"
 MIN_MACOS=15
 REQUIRE_ARM64=1
@@ -110,7 +110,13 @@ main() {
 
   info "Downloading ${APP_NAME} ${version}..."
   if ! curl -fsSL --progress-bar "$url" -o "${tmp_dir}/${dmg}"; then
-    fail "Failed to download ${url}"
+    # Older releases use the previous package and app names.
+    legacy_name="ModelCraft"
+    dmg="${legacy_name}${DMG_SEP}${version}.dmg"
+    url="https://github.com/${REPO}/releases/download/${tag}/${dmg}"
+    curl -fsSL --progress-bar "$url" -o "${tmp_dir}/${dmg}" || fail "Failed to download $url"
+    APP_NAME="$legacy_name"
+    dest_app="${install_dir}/${APP_NAME}.app"
   fi
 
   mkdir -p "$mount_dir"
@@ -120,6 +126,12 @@ main() {
 
   src_app="${mount_dir}/${APP_NAME}.app"
   [ -d "$src_app" ] || fail "DMG did not contain expected '${APP_NAME}.app'."
+
+  # A different app may already use this name.
+  if [ -e "$dest_app" ] || [ -L "$dest_app" ]; then
+    installed_id="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$dest_app/Contents/Info.plist" 2>/dev/null || true)"
+    [ "$installed_id" = "com.zhanghongshen.ModelCraft" ] || fail "A different application already exists at $dest_app."
+  fi
 
   stage="${install_dir}/.${APP_NAME}.tmp.$$.app"
   rm -rf "$stage"
