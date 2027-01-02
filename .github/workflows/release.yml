@@ -98,7 +98,7 @@ jobs:
           DOWNLOAD_BASE="$RELEASES_URL/download"
           FEED_URL="${CUSTOM_FEED_URL:-$RELEASES_URL/latest/download/appcast.xml}"
           if [[ "$SOURCE_REPOSITORY_PRIVATE" == true && -z "$CUSTOM_FEED_URL" ]]; then
-            # Sign the feed, but keep the updater idle when downloads require GitHub authentication.
+            # Private GitHub downloads need authentication, so leave automatic updates disabled.
             FEED_URL=""
           elif [[ ! "$FEED_URL" =~ ^https://[^/@[:space:]]+(/[^[:space:]]*)?$ || "$FEED_URL" == *[?#]* ]]; then
             echo "::error::SPARKLE_FEED_URL must be an HTTPS URL"
@@ -192,7 +192,7 @@ jobs:
           ln -s /Applications dmg/Applications
           hdiutil create -volname "$APP_NAME" -srcfolder dmg -ov -format UDZO "${APP_NAME}_${VERSION}.dmg"
 
-      - name: Generate signed update feed
+      - name: Verify the app and sign the update feed when enabled
         if: env.SPARKLE_PUBLIC_KEY != '' && !contains(env.VERSION, '-')
         env:
           PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
@@ -203,10 +203,12 @@ jobs:
           test "$(plutil -extract CFBundleShortVersionString raw -o - "$PLIST")" = "$VERSION"
           test "$(plutil -extract CFBundleVersion raw -o - "$PLIST")" = "$GITHUB_RUN_NUMBER"
           test "$(plutil -extract SUPublicEDKey raw -o - "$PLIST")" = "$SPARKLE_PUBLIC_KEY"
-          if [[ -n "$SPARKLE_FEED_URL" ]]; then
-            test "$(plutil -extract SUFeedURL raw -o - "$PLIST")" = "$SPARKLE_FEED_URL"
-          fi
+          test "$(plutil -extract SUFeedURL raw -o - "$PLIST")" = "$SPARKLE_FEED_URL"
           test -d "$APP_PATH/Contents/Frameworks/Sparkle.framework"
+
+          if [[ -z "$SPARKLE_FEED_URL" ]]; then
+            exit 0
+          fi
 
           TOOLS="$RUNNER_TEMP/sparkle"
           mkdir -p "$TOOLS"
